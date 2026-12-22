@@ -32,10 +32,20 @@ import {
     query,
     where,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const db = getFirestore(app);
 const auth = getAuth(app);
+window.forgotPassword = async () => {
+  const email = document.getElementById('loginEmail')?.value.trim() || prompt("Entre ton email :");
+  if (!email) return;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    alert("Email envoyé ! Vérifie ta boîte mail pour réinitialiser ton mot de passe.");
+  } catch (e) {
+    alert("Erreur : " + e.message);
+  }
+};
 window.logout = async () => {
   await signOut(auth);
   localStorage.removeItem('zmolr_user');
@@ -456,9 +466,16 @@ async function login(){
     showAuth("termsScreen");
   }catch(e){
     alert("Erreur : " + e.message);
+  }}async function forgotPass(){
+  const email = prompt("Entre ton e-mail :");
+  if(!email) return;
+  try{
+    await sendPasswordResetEmail(auth, email.trim());
+    alert("Email envoyé ! Vérifie ta boîte mail.");
+  }catch(e){
+    alert("Erreur : " + e.message);
   }
 }
-function forgotPass(){ alert("Mot de passe oublié : fonction bientôt disponible"); }
 function showRegister(){
   authMode = "register";
   alert("Mode inscription : écris ton e-mail et un mot de passe de 6 caractères minimum, puis clique sur le bouton Se connecter");
