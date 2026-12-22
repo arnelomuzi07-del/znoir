@@ -1,0 +1,949 @@
+body{ background:#000; margin:0; }
+/* =====================================
+   Z NOIR - STYLE GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   1. PAGE ACCUEIL
+===================================== */
+
+#homePage {
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+/* LOGO CENTRE */
+
+header {
+    padding: 25px 20px;
+    border-bottom: 1px solid #222;
+    text-align: center;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+/* RECHERCHE */
+
+.search-container {
+    padding: 18px 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 13px 15px;
+}
+
+.search-box span {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #888;
+}
+
+/* PROFIL ACCUEIL */
+
+.profile {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 13px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.profile:active {
+    background: #1b1b1b;
+}
+
+.profile-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #303030;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.profile-info h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* TITRE MESSAGES */
+
+.section-title {
+    padding: 15px 20px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* LISTE DES MESSAGES */
+
+.messages {
+    padding: 0 15px 20px;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    padding: 15px 5px;
+    border-bottom: 1px solid #242424;
+    cursor: pointer;
+}
+
+.message:active {
+    background: #151515;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #303030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 13px;
+    flex-shrink: 0;
+}
+
+.message-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-info h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.message-info p {
+    color: #999;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.time {
+    color: #777;
+    font-size: 11px;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 30px 10px;
+}
+
+/* BOUTON AJOUTER */
+
+.add-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    color: black;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+}
+
+
+/* =====================================
+   2. PAGE MON PROFIL
+===================================== */
+
+#profilePage {
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+/* EN-TETE PROFIL */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 15px;
+    gap: 10px;
+    text-align: left;
+}
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-heading h2 {
+    font-size: 21px;
+}
+
+.back-button {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.profile-header input {
+    width: 115px;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 10px;
+    outline: none;
+    font-size: 13px;
+}
+
+.profile-header input:focus {
+    width: 155px;
+}
+
+/* GRAND CERCLE */
+
+.profile-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 45px 20px 35px;
+    text-align: center;
+}
+
+.big-avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #252525;
+    border: 3px solid #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.profile-center h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+/* MODIFIER PROFIL */
+
+.edit-button {
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PARAMETRES */
+
+.settings-section {
+    padding: 15px 20px;
+}
+
+.settings-title {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 5px;
+    border-bottom: 1px solid #262626;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.setting-item:active {
+    background: #191919;
+}
+
+.setting-icon {
+    font-size: 20px;
+    width: 25px;
+    text-align: center;
+}
+
+.setting-arrow {
+    margin-left: auto;
+    color: #888;
+    font-size: 24px;
+}
+
+
+/* =====================================
+   3. PAGE MESSAGERIE
+===================================== */
+
+#chatPage {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    height: 100vh;
+    height: 100dvh;
+    background: #080808;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#chatPage.hidden {
+    display: none !important;
+}
+
+/* BARRE DU HAUT */
+
+.chat-header {
+    height: 70px;
+    min-height: 70px;
+    background: #111;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 9px;
+    position: relative;
+    z-index: 5;
+    text-align: left;
+}
+
+.chat-back {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.chat-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.chat-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-user h3 {
+    font-size: 15px;
+}
+
+.chat-user p {
+    color: #888;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* BOUTONS APPELS ET MENU */
+
+.chat-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.chat-actions button {
+    width: 32px;
+    height: 38px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MENU TROIS POINTS */
+
+.chat-menu {
+    position: absolute;
+    top: 60px;
+    right: 8px;
+    width: 190px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 7px;
+    z-index: 15;
+}
+
+.chat-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: white;
+    background: transparent;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+}
+
+.chat-menu button:active {
+    background: #333;
+}
+
+
+/* =====================================
+   4. FOND DECORATIF
+===================================== */
+
+.chat-wallpaper{
+  position:absolute;
+  top:70px;
+  bottom:76px;
+  left:0;
+  right:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+  background-color:#0b141a;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%239db2a5' stroke-width='2' opacity='0.35'%3E%3Ccircle cx='35' cy='35' r='14'/%3E%3Crect x='95' y='18' width='30' height='22' rx='5'/%3E%3Ccircle cx='110' cy='29' r='6'/%3E%3Cpath d='M175 45c-8-12-28-6-28 7 0 10 14 16 28 26 14-10 28-16 28-26 0-13-20-19-28-7z'/%3E%3Cpath d='M35 105l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Crect x='90' y='95' width='38' height='26' rx='8'/%3E%3Cpath d='M102 121l-4 12 16-12'/%3E%3Ccircle cx='185' cy='110' r='16'/%3E%3Cpath d='M185 98v12l9 6'/%3E%3Cpath d='M30 175h34M30 190h24'/%3E%3Ccircle cx='115' cy='185' r='13'/%3E%3Cpath d='M106 185h18M115 176v18'/%3E%3Crect x='165' y='165' width='34' height='34' rx='9'/%3E%3Cpath d='M175 182l7 7 13-14'/%3E%3Cpath d='M45 235c10-14 30-14 40 0'/%3E%3Ccircle cx='140' cy='238' r='10'/%3E%3Cpath d='M205 225l18 18M223 225l-18 18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:260px 260px;
+}
+.chat-wallpaper span{
+  display:none;
+}
+/* =====================================
+   5. BULLES DE CONVERSATION
+===================================== */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.date-label {
+    align-self: center;
+    background: #242424;
+    color: #aaa;
+    border-radius: 12px;
+    padding: 7px 13px;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.bubble {
+    max-width: 82%;
+    padding: 11px 13px 7px;
+    border-radius: 13px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.received {
+    align-self: flex-start;
+    background: #252525;
+    color: white;
+    border-top-left-radius: 3px;
+}
+
+.sent {
+    align-self: flex-end;
+    background: #174b36;
+    color: white;
+    border-top-right-radius: 3px;
+}
+
+.bubble small {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    color: #b7c7bc;
+    margin-top: 5px;
+}
+
+.bubble audio {
+    max-width: 100%;
+}
+
+.bubble img {
+    display: block;
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+
+/* =====================================
+   6. PANNEAU EMOJIS
+===================================== */
+
+.emoji-panel {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #191919;
+    padding: 10px;
+}
+
+.emoji-panel button {
+    background: #292929;
+    border: none;
+    border-radius: 8px;
+    font-size: 23px;
+    padding: 7px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   7. BARRE DE SAISIE
+===================================== */
+
+.chat-composer {
+    min-height: 65px;
+    background: #111;
+    border-top: 1px solid #292929;
+    padding: 9px 7px;
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    z-index: 5;
+}
+
+.chat-composer input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    border-radius: 25px;
+    background: #252525;
+    border: 1px solid #383838;
+    outline: none;
+    padding: 0 13px;
+    color: white;
+    font-size: 13px;
+}
+
+.chat-composer input::placeholder {
+    color: #888;
+}
+
+/* BOUTONS OUTILS */
+
+.tool-button,
+.send-button {
+    flex-shrink: 0;
+    width: 34px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.send-button {
+    width: 39px;
+    height: 39px;
+    background: white;
+    color: black;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+
+/* =====================================
+   8. PETITS ECRANS ANDROID
+===================================== */
+
+@media (max-width: 360px) {
+
+    .chat-header {
+        gap: 4px;
+        padding: 0 5px;
+    }
+
+    .chat-actions button {
+        width: 27px;
+        font-size: 19px;
+    }
+
+    .tool-button {
+        width: 29px;
+        font-size: 18px;
+    }
+
+    .chat-composer {
+        gap: 3px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .chat-composer input[type="text"] {
+        font-size: 12px;
+        padding: 0 9px;
+    }
+}
+
+
+/* =====================================
+   9. ORDINATEUR
+===================================== */
+
+@media (min-width: 700px) {
+
+    #homePage,
+    #profilePage {
+        max-width: 500px;
+        margin: auto;
+        border-left: 1px solid #222;
+        border-right: 1px solid #222;
+    }
+
+    #chatPage {
+        max-width: 500px;
+        margin: auto;
+        border-left: 1px solid #222;
+        border-right: 1px solid #222;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+    }
+#loginScreen{
+  position:fixed; top:0; bottom:0; z-index:9999;
+  left:50%; transform:translateX(-50%);
+  width:100%; max-width:430px;
+  background:#0b0b0f; color:#fff;
+  display:flex; justify-content:center;
+  border-left:1px solid #222;
+  border-right:1px solid #222;
+  box-shadow:0 0 0 9999px #000;
+}
+.login-box{
+  width:100%; max-width:430px; height:100dvh;
+  padding:60px 24px 24px;
+  display:flex; flex-direction:column; align-items:center;
+  box-sizing:border-box; font-family:Arial,sans-serif;
+}
+.logo{ font-size:42px; letter-spacing:4px; margin:20px 0 5px; }
+.login-sub{ color:#aaa; margin-bottom:45px; }
+.login-box input{
+  width:100%; padding:16px; margin-bottom:14px;
+  background:#1a1a22; border:1px solid #2c2c38;
+  border-radius:14px; color:#fff; font-size:16px;
+  box-sizing:border-box; outline:none;
+}
+.login-box input:focus{ border-color:#fff; }
+.login-btn{
+  width:100%; padding:16px; margin-top:6px;
+  background:#fff; color:#000; border:none;
+  border-radius:30px; font-size:17px; font-weight:bold;
+}
+.login-link{ color:#ccc; margin-top:20px; text-decoration:none; font-size:14px; }
+.login-register{ color:#aaa; margin-top:35px; font-size:14px; }
+.login-register a{ color:#fff; font-weight:bold; text-decoration:none; }
+#langSelect{
+  margin-top:auto; background:#1a1a22; color:#fff;
+  border:1px solid #2c2c38; border-radius:20px; padding:10px 16px;
+}
+.authScreen{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#0b0b0f;z-index:9999;overflow-y:auto;box-shadow:0 0 0 9999px #000}
+.authLabel{color:#aaa;font-size:13px;align-self:flex-start}
+.genderRow{display:flex;gap:30px;color:#fff;margin:5px 0}
+.passWrap{position:relative;width:100%}
+.passWrap input{width:100%;padding-right:45px;box-sizing:border-box}
+.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer}
+.passHint{color:#888;font-size:12px;text-align:left}
+.authError{color:#ff4d4d;font-size:13px;min-height:16px}
+.authText{color:#ccc;text-align:center}
+.codeInput{text-align:center;font-size:28px;letter-spacing:10px}
+.profilePreview{width:140px;height:140px;border-radius:50%;object-fit:cover;background:#222;border:2px solid #333}
+.btnPhoto{background:#1c1c22;color:#fff;padding:12px 20px;border-radius:12px;cursor:pointer;border:1px solid #333}
+.termsBox{background:#14141a;color:#ccc;padding:15px;border-radius:12px;font-size:14px;line-height:1.6;max-height:300px;overflow-y:auto;text-align:left}
+.termsCheck{color:#fff;font-size:14px}
+.authScreen .btnLogin{
+  width:100%;
+  padding:15px;
+  background:#fff;
+  color:#000;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+.authScreen .btnLogin:active{transform:scale(.98)}
+.edit-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:999;
+}
+.edit-overlay.show{display:flex}
+.edit-box{
+  background:#1f2c34;
+  width:100%;
+  max-width:480px;
+  border-radius:28px 28px 0 0;
+  padding:12px 24px 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+.edit-handle{
+  width:40px;
+  height:4px;
+  border-radius:2px;
+  background:#8696a0;
+  margin-bottom:16px;
+}
+.edit-box h3{
+  align-self:flex-start;
+  color:#e9edef;
+  font-size:22px;
+  margin:0 0 20px;
+}
+#editPreview{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.edit-photo-btn{
+  background:none;
+  border:none;
+  color:#00a884;
+  font-size:16px;
+  font-weight:600;
+  margin:14px 0 20px;
+  cursor:pointer;
+}
+#editName{
+  width:100%;
+  background:#2a3942;
+  border:none;
+  border-radius:12px;
+  padding:14px 16px;
+  color:#e9edef;
+  font-size:16px;
+  outline:none;
+  box-sizing:border-box;
+}
+.edit-actions{
+  display:flex;
+  gap:12px;
+  width:100%;
+  margin-top:24px;
+}
+.edit-cancel,.edit-save{
+  flex:1;
+  padding:14px;
+  border-radius:24px;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+.edit-cancel{background:#2a3942;color:#e9edef}
+.edit-save{background:#00a884;color:#111b21
+edit-overlay{
+  background:rgba(0,0,0,.75) !important;
+}
+.edit-box{
+  background:#111b21 !important;
+  box-shadow:none !important;
+}
+.edit-box h3{
+  color:#e9edef !important;
+}
+.edit-handle{
+  background:#3b4a54 !important;
+}
+.edit-photo-btn{
+  color:#00a884 !important;
+}
+#editName{
+  background:#1f2c34 !important;
+  color:#e9edef !important;
+}
+#editName::placeholder{
+  color:#8696a0 !important;
+}
+.edit-cancel{
+  background:#1f2c34 !important;
+  color:#e9edef !important;
+}
+.edit-save{
+  background:#00a884 !important;
+  color:#111b21 !important;
+}
+/* ===== Confidentialité ===== */
+#privacyPage{
+  position:fixed;
+  inset:0;
+  background:#0b141a;
+  z-index:9999;
+  flex-direction:column;
+  font-family:sans-serif;
+}
+
+/* Barre du haut avec le cadenas */
+#privacyPage > div:first-child{
+  background:#1f2c34;
+  color:#e9edef;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:20px;
+}
+
+#privacyBack{
+  cursor:pointer;
+  font-size:24px;
+}
+
+/* Les options : Contacts bloqués, Appels, Mode silencieux */
+#openBlocked,
+#openCalls,
+#silentRow{
+  padding:18px;
+  color:#e9edef;
+  cursor:pointer;
+  border-bottom:1px solid #1f2c34;
+}
+
+#openBlocked:active,
+#openCalls:active,
+#silentRow:active{
+  background:#1f2c34;
+}
+
+/* Boutons Activer / Désactiver */
+#silentButtons{
+  padding:18px;
+  gap:12px;
+}
+
+#silentOn{
+  flex:1;
+  padding:13px;
+  border:none;
+  border-radius:24px;
+  background:#00a884;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#silentOff{
+  flex:1;
+  padding:13px;
+  border:1px solid #8696a0;
+  border-radius:24px;
+  background:none;
+  color:#e9edef;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Bouton Débloquer */
+#privacyPage button[data-unblock]{
+  background:none;
+  border:1px solid #00a884;
+  color:#00a884;
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+/* Confidentialité format Android */
+#privacyPage{
+  width:min(430px, 100vw) !important;
+  left:50% !important;
+  right:auto !important;
+  transform:translateX(-50%);
+  box-shadow:0 0 0 100vmax #000;
+}

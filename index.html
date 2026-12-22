@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Z NOIR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<!-- ACCUEIL -->
+<main id="homePage">
+    <header>
+        <div class="logo">Z NOIR</div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="search"
+                placeholder="Rechercher un utilisateur...">
+        </div>
+    </div>
+
+    <div class="profile" onclick="openProfile()">
+        <div class="profile-avatar" id="homeAvatar">A</div>
+        <div class="profile-info">
+            <h3 id="homeName">Arnel</h3>
+            <p>Mon profil ›</p>
+        </div>
+    </div>
+
+    <div class="section-title">Messages</div>
+
+    <div class="messages" id="messages">
+
+        <div class="message" onclick="openChat('Jean')">
+            <div class="avatar">J</div>
+            <div class="message-info">
+                <h3>Jean</h3>
+                <p>Salut, comment vas-tu ?</p>
+            </div>
+            <div class="time">Hier</div>
+        </div>
+
+        <div class="message" onclick="openChat('Marie')">
+            <div class="avatar">M</div>
+            <div class="message-info">
+                <h3>Marie</h3>
+                <p>On se parle demain !</p>
+            </div>
+            <div class="time">Hier</div>
+        </div>
+
+        <div class="message" onclick="openChat('Patrick')">
+            <div class="avatar">P</div>
+            <div class="message-info">
+                <h3>Patrick</h3>
+                <p>Merci beaucoup !</p>
+            </div>
+            <div class="time">Lundi</div>
+        </div>
+
+    </div>
+
+    <button class="add-button" onclick="addMessage()">
+        + Ajouter
+    </button>
+</main>
+
+<!-- PAGE PROFIL -->
+<main id="profilePage" class="hidden">
+
+    <header class="profile-header">
+        <div class="profile-heading">
+            <button class="back-button" onclick="closeProfile()">‹</button>
+            <h2>Mon profil</h2>
+        </div>
+        <input type="search" id="settingsSearch"
+            placeholder="⌕ Recherche">
+    </header>
+
+    <section class="profile-center">
+        <div class="big-avatar" id="bigAvatar">A</div>
+        <h2 id="profileName">Arnel</h2>
+        <button class="edit-button" onclick="editProfile()">
+            Modifier le profil
+        </button>
+    </section>
+
+    <section class="settings-section">
+        <div class="settings-title">Paramètres</div>
+
+        <div class="setting-item" onclick="openSetting('Confidentialité')">
+            <span class="setting-icon">🔒</span>
+            <span>Confidentialité</span>
+            <span class="setting-arrow">›</span>
+        </div>
+
+        <div class="setting-item" onclick="openSetting('Apparence')">
+            <span class="setting-icon">◐</span>
+            <span>Apparence</span>
+            <span class="setting-arrow">›</span>
+        </div>
+
+        <div class="setting-item" onclick="openSetting('Notifications')">
+            <span class="setting-icon">♧</span>
+            <span>Notifications</span>
+            <span class="setting-arrow">›</span>
+        </div>
+
+        <div class="setting-item" onclick="openSetting('Accessibilité')">
+            <span class="setting-icon">◎</span>
+            <span>Accessibilité</span>
+            <span class="setting-arrow">›</span>
+        </div>
+
+        <div class="setting-item" onclick="openSetting('Mises à jour')">
+            <span class="setting-icon">↻</span>
+            <span>Mises à jour</span>
+            <span class="setting-arrow">›</span>
+        </div>
+
+        <p id="noSetting" class="empty hidden">
+            Aucun paramètre trouvé.
+        </p>
+    </section>
+    <div class="edit-overlay" id="editOverlay">
+  <div class="edit-box">
+    <div class="edit-handle"></div>
+    <h3>Modifications</h3>
+    <img id="editPreview" src="https://i.pravatar.cc/150?img=12">
+    <button class="edit-photo-btn" onclick="document.getElementById('editFile').click()">Changer la photo</button>
+    <input type="file" id="editFile" accept="image/*" hidden>
+    <input type="text" id="editName" placeholder="Ton nom">
+    <div class="edit-actions">
+      <button class="edit-cancel" onclick="closeEdit()">Annuler</button>
+      <button class="edit-save" onclick="saveProfile()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- PAGE MESSAGERIE -->
+<main id="chatPage" class="hidden">
+
+    <header class="chat-header">
+
+        <button class="chat-back" onclick="closeChat()">‹</button>
+
+        <div class="chat-avatar" id="chatAvatar">J</div>
+
+        <div class="chat-user">
+            <h3 id="chatName">Jean</h3>
+            <p>Conversation privée</p>
+        </div>
+
+        <div class="chat-actions">
+            <button onclick="startCall('vidéo')" title="Appel vidéo">▣</button>
+            <button onclick="startCall('vocal')" title="Appel vocal">☎</button>
+            <button onclick="toggleChatMenu()" title="Paramètres">⋮</button>
+        </div>
+
+        <div id="chatMenu" class="chat-menu hidden">
+            <button onclick="alert('Informations du contact')">Informations</button>
+            <button onclick="alert('Notifications de conversation')">Notifications</button>
+            <button onclick="alert('Option de blocage à venir')">Bloquer</button>
+        </div>
+
+    </header>
+
+    <!-- DESSINS DE FOND -->
+    <div class="chat-wallpaper">
+        <span>△</span><span>□</span><span>☆</span>
+        <span>✝</span><span>☀</span><span>♧</span>
+        <span>∞</span><span>◇</span><span>▱</span>
+        <span>✦</span><span>⬡</span><span>◉</span>
+        <span>📖</span><span>🚲</span><span>🇨🇩</span>
+        <span>🤝</span><span>♜</span><span>☯</span>
+        <span>△</span><span>✧</span><span>☀</span>
+        <span>👤</span><span>👥</span><span>⌁</span>
+        <span>∑</span><span>π</span><span>√</span>
+        <span>♧</span><span>✝</span><span>◇</span>
+        <span>📐</span><span>☆</span><span>∞</span>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="date-label">AUJOURD'HUI</div>
+
+        <div class="bubble received">
+            Salut Arnel ! Comment vas-tu ?
+            <small>12:30</small>
+        </div>
+
+        <div class="bubble sent">
+            Je vais très bien, merci !
+            <small>12:31 ✓✓</small>
+        </div>
+
+    </div>
+
+    <!-- EMOJIS -->
+    <div id="emojiPanel" class="emoji-panel hidden">
+        <button onclick="insertEmoji('😀')">😀</button>
+        <button onclick="insertEmoji('😂')">😂</button>
+        <button onclick="insertEmoji('❤️')">❤️</button>
+        <button onclick="insertEmoji('😍')">😍</button>
+        <button onclick="insertEmoji('👍')">👍</button>
+        <button onclick="insertEmoji('🙏')">🙏</button>
+        <button onclick="insertEmoji('🔥')">🔥</button>
+        <button onclick="insertEmoji('🇨🇩')">🇨🇩</button>
+        <button onclick="insertEmoji('🤝')">🤝</button>
+    </div>
+
+    <!-- ZONE DE SAISIE -->
+    <div class="chat-composer">
+
+        <button class="tool-button" onclick="toggleEmoji()">☺</button>
+
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Écrire un message..."
+            autocomplete="off"
+        >
+
+        <input type="file" id="fileInput" hidden>
+
+        <button class="tool-button" onclick="chooseFile()">＋</button>
+
+        <button class="tool-button" onclick="sendLocation()">⌖</button>
+
+        <button class="tool-button" id="voiceButton"
+            onclick="recordVoice()">🎙</button>
+
+        <button class="send-button" onclick="sendMessage()">➤</button>
+
+    </div>
+
+</main>
+
+<script type="module" src="script.js" defer></script>
+
+</body>
+<div id="loginScreen">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="login-sub">Bienvenue</p>
+
+    <input id="loginId" type="text" placeholder="Numéro ou e-mail">
+    <input id="loginPass" type="password" placeholder="Mot de passe">
+
+    <button class="login-btn" onclick="login()">Se connecter</button>
+
+    <a class="login-link" href="#" onclick="forgotPass(); return false;">Mot de passe oublié ?</a>
+
+    <p class="login-register">
+      Vous n'avez pas de compte ?
+      <a href="#" id="goRegister">Inscription</a></p>
+
+    <select id="langSelect" onchange="changeLang(this.value)">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="ln">Lingala</option>
+    </select>
+  </div>
+</div>
+
+<div id="registerScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Créer un compte</p>
+    <input id="regName" type="text" placeholder="Nom et prénom">
+    <label class="authLabel">Date de naissance</label>
+    <input id="regBirth" type="date">
+    <div class="genderRow">
+      <label><input type="radio" name="gender" value="Homme"> Homme</label>
+      <label><input type="radio" name="gender" value="Femme"> Femme</label>
+    </div>
+    <input id="regContact" type="text" placeholder="Numéro de téléphone ou e-mail">
+    <div class="passWrap">
+      <input id="regPass" type="password" placeholder="Mot de passe">
+      <button type="button" class="eyeBtn" onclick="togglePass('regPass',this)">👁</button>
+    </div>
+    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles. Ex : Noir@2026</small>
+    <p id="regError" class="authError"></p>
+    <button id="btnCreate" class="btnLogin">Créer</button>
+    <p class="bottomText">Déjà un compte ? <a href="#" class="backLogin">Connexion</a></p>
+  </div>
+</div>
+
+<div id="codeScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Confirme ton e-mail ou ton numéro</p>
+    <p class="authText">Entre le code de 6 chiffres envoyé à<br><b id="codeTo"></b></p>
+    <input id="confirmCode" type="text" inputmode="numeric" maxlength="6" placeholder="------" class="codeInput">
+    <p id="codeError" class="authError"></p>
+    <button id="btnConfirmCode" class="btnLogin">Valider</button>
+  </div>
+</div>
+<div id="profileScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Photo de profil</p>
+    <img id="profilePreview" style="width:120px;height:120px;border-radius:50%;object-fit:cover;background:#222;display:block;margin:0 auto 16px">
+    <label class="btnLogin" style="display:block;text-align:center;cursor:pointer">
+      Choisir une photo
+      <input id="profilePhoto" type="file" accept="image/*" style="display:none">
+    </label>
+    <button id="btnProfileNext" class="btnLogin">Suivant</button>
+  </div>
+</div>
+<div id="termsScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Conditions d'utilisation</p>
+    <div class="termsBox">
+      <b>Conditions d'utilisation — Z Noir</b><br><br>
+      En utilisant Z Noir, tu acceptes de respecter les autres utilisateurs et de ne publier aucun contenu violent, illégal, choquant ou inapproprié.<br><br>
+      Le harcèlement, les insultes, l'humiliation et la discrimination sont interdits.<br><br>
+      Ne publie pas de contenus appartenant à quelqu'un d'autre sans autorisation.<br><br>
+      Les faux comptes et les robots automatisés sont interdits.<br><br>
+      En cas de non-respect de ces conditions, ton contenu peut être retiré et ton compte peut être limité ou suspendu.
+    </div>
+    <label class="termsCheck"><input id="acceptTerms" type="checkbox"> J'ai lu et j'accepte les conditions</label>
+    <p id="termsError" class="authError"></p>
+    <button id="btnTermsNext" class="btnLogin">Suivant</button>
+  </div>
+</div>
+<div id="policyScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Politique d'utilisation et de confidentialité</p>
+    <div class="termsBox">
+      <b>Politique d'utilisation et de confidentialité — Z Noir</b><br>
+      Dernière mise à jour : 2027<br><br>
+      Bienvenue sur Z Noir. Cette politique explique comment fonctionne l'application, ce que les utilisateurs peuvent y faire et comment nous protégeons leurs informations personnelles.<br><br>
+      <b>1. Objectif de Z Noir</b><br>
+      Z Noir est un espace social conçu pour permettre aux utilisateurs de discuter avec leurs amis, partager des photos et des vidéos, échanger sur des centres d'intérêt et découvrir de nouvelles personnes.<br><br>
+      <b>2. Création de compte et sécurité</b><br>
+      Informations de compte : pour utiliser Z Noir, tu dois choisir un nom, un mot de passe et une adresse e-mail ou un numéro de téléphone.<br>
+      Conseil de sécurité : choisis un mot de passe solide et ne partage jamais ton mot de passe.<br>
+      Évite de publier des informations sensibles ou privées sur des espaces publics de Z Noir.<br><br>
+      <b>3. Règles de la communauté</b><br>
+      Respect et bienveillance : le harcèlement, les insultes, l'humiliation ou la discrimination sont interdits.<br>
+      Contenus appropriés : il est interdit de publier des contenus violents, choquants, illégaux ou inappropriés.<br>
+      Ne publie pas de contenus appartenant à quelqu'un d'autre sans autorisation.<br>
+      Les faux comptes et les robots automatisés sont interdits.<br><br>
+      <b>4. Collecte et utilisation des données</b><br>
+      Les données que tu fournis : ton profil, tes publications, tes messages.<br>
+      Les données techniques : type d'appareil, rapports de bug, pour améliorer la stabilité et la sécurité.<br>
+      Nous ne vendons pas les données personnelles des utilisateurs à des tiers.<br><br>
+      <b>5. Modération, signalement et sanctions</b><br>
+      Si tu vois un contenu qui ne respecte pas ces règles, signale-le ou bloque l'utilisateur concerné.<br>
+      En cas de non-respect, nous pouvons retirer un contenu, limiter des fonctionnalités ou suspendre un compte.<br><br>
+      <b>6. Changements de cette politique</b><br>
+      Cette politique peut évoluer. En cas de changement important, les utilisateurs en seront informés dans l'application.<br><br>
+      <b>7. Contact</b><br>
+      arnelmuzi07@gmail.com
+    </div>
+    <label class="termsCheck"><input id="acceptPolicy" type="checkbox"> J'ai lu et j'accepte la politique</label>
+    <p id="policyError" class="authError"></p>
+    <button id="btnPolicyNext" class="btnLogin">Suivant</button>
+  </div>
+</div>
+</html>
