@@ -274,6 +274,64 @@
     </select>
   </div>
 </div>
+<div id="findScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Retrouver ton compte</p>
+    <p class="authText">Entre ton e-mail pour retrouver ton compte.</p>
+    <input id="findEmail" type="email" placeholder="E-mail">
+    <p id="findError" class="authError"></p>
+    <button id="btnFind" class="btnLogin">Rechercher</button>
+    <p class="bottomText"><a href="#" id="findCancel">Annuler</a></p>
+  </div>
+</div>
+<div id="confirmScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">C'est bien ton compte ?</p>
+    <div id="confirmAvatar" style="width:90px;height:90px;border-radius:50%;background:#0b57d0;color:#fff;font-size:40px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:20px auto">?</div>
+    <p id="confirmEmail" class="authText" style="text-align:center"></p>
+    <button id="btnConfirmYes" class="login-btn">Oui, c'est moi</button>
+    <p class="login-register"><a href="#" id="confirmNo">Ce n'est pas moi</a></p>
+  </div>
+</div>
+<div id="methodScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Réinitialiser ton mot de passe</p>
+    <p class="authText">Comment veux-tu recevoir le lien ?</p>
+    <label style="display:flex;gap:10px;align-items:center;background:#2c2c2e;padding:16px;border-radius:14px;margin:16px 0;color:#fff">
+      <input type="radio" name="resetMethod" checked>
+      <span>Envoyer un lien par e-mail<br><b id="methodEmail"></b></span>
+    </label>
+    <p id="methodError" class="authError"></p>
+    <button id="btnSendReset" class="login-btn" style="color:#000">Continuer</button>
+    <p class="login-register"><a href="#" id="methodBack">Retour</a></p>
+  </div>
+</div>
+<div id="sentScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Vérifie ton e-mail</p>
+    <p class="authText">On a envoyé un lien à<br><b id="sentEmail"></b><br><br>Clique sur le lien dans l'e-mail pour créer ton nouveau mot de passe. Pense à vérifier les spams.</p>
+    <button id="btnSentDone" class="login-btn">Retour à la connexion</button>
+    <p class="login-register"><a href="#" id="resendLink">Renvoyer l'e-mail</a></p>
+  </div>
+</div>
+<div id="newPassScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Créer un nouveau mot de passe</p>
+    <p class="authText">Pour <b id="newPassEmail"></b></p>
+    <div class="passWrap">
+      <input id="newPass" type="password" placeholder="Nouveau mot de passe">
+      <button type="button" class="eyeBtn" onclick="togglePass('newPass',this)">👁</button>
+    </div>
+    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles. Ex : Noir@2026</small>
+    <p id="newPassError" class="authError"></p>
+    <button id="btnNewPass" class="login-btn">Enregistrer</button>
+  </div>
+</div>
 <div id="forgotModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;padding:20px">
   <div style="background:#1c1c1e;color:#fff;border-radius:28px;padding:24px;width:100%;max-width:360px;font-family:sans-serif">
     <h3 style="margin:0 0 8px;font-size:22px;color:#fff">Mot de passe oublié</h3>

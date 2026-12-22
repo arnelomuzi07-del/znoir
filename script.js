@@ -32,13 +32,84 @@ import {
     query,
     where,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, confirmPasswordReset, verifyPasswordResetCode, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const db = getFirestore(app);
 const auth = getAuth(app);
 window.forgotPassword = () => {
-  document.getElementById('forgotEmail').value = document.getElementById('loginEmail')?.value.trim() || '';
-  document.getElementById('forgotModal').style.display = 'flex';
+  document.getElementById('findEmail').value = document.getElementById('loginId').value || '';
+  showAuth('findScreen');
+};
+document.getElementById('findCancel').onclick = (e) => {
+  e.preventDefault();
+  showAuth('loginScreen');
+};
+document.getElementById('btnFind').onclick = () => {
+  const email = document.getElementById('findEmail').value.trim();
+  if (!email.includes('@')) {
+    document.getElementById('findError').textContent = 'Entre un e-mail valide.';
+    return;
+  }
+  document.getElementById('findError').textContent = '';
+  document.getElementById('confirmEmail').textContent = email;
+  document.getElementById('confirmAvatar').textContent = email[0].toUpperCase();
+  showAuth('confirmScreen');
+};
+document.getElementById('confirmNo').onclick = (e) => {
+  e.preventDefault();
+  showAuth('findScreen');
+};
+document.getElementById('btnConfirmYes').onclick = () => {
+  document.getElementById('methodEmail').textContent =
+    document.getElementById('findEmail').value.trim();
+  showAuth('methodScreen');
+};
+document.getElementById('methodBack').onclick = (e) => {
+  e.preventDefault();
+  showAuth('confirmScreen');
+};
+document.getElementById('btnSendReset').onclick = async () => {
+  const email = document.getElementById('findEmail').value.trim();
+  try {
+    await sendPasswordResetEmail(auth, email);
+    document.getElementById('sentEmail').textContent = email;
+    showAuth('sentScreen');
+  } catch (e) {
+    document.getElementById('methodError').textContent = 'Erreur : ' + e.code;
+  }
+};
+document.getElementById('btnSentDone').onclick = () => showAuth('loginScreen');
+document.getElementById('resendLink').onclick = (e) => {
+  e.preventDefault();
+  document.getElementById('btnSendReset').click();
+  alert('E-mail renvoyé');
+};
+const urlParams = new URLSearchParams(location.search);
+const resetCode = urlParams.get('oobCode');
+if (urlParams.get('mode') === 'resetPassword' && resetCode) {
+  verifyPasswordResetCode(auth, resetCode).then(email => {
+    document.getElementById('newPassEmail').textContent = email;
+    showAuth('newPassScreen');
+  }).catch(() => {
+    alert('Ce lien a expiré. Demande un nouvel e-mail.');
+    showAuth('findScreen');
+  });
+}
+document.getElementById('btnNewPass').onclick = async () => {
+  const pass = document.getElementById('newPass').value;
+  const email = document.getElementById('newPassEmail').textContent;
+  const err = document.getElementById('newPassError');
+  if (!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/.test(pass)) {
+    err.textContent = '8 caractères minimum, lettres + chiffres + symboles.';
+    return;
+  }
+  try {
+    await confirmPasswordReset(auth, resetCode, pass);
+    history.replaceState({}, '', location.pathname);
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    err.textContent = 'Erreur : ' + e.code;
+  }
 };
 window.closeForgot = () => {
   document.getElementById('forgotModal').style.display = 'none';
