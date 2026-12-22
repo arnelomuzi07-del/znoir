@@ -631,7 +631,19 @@ document.getElementById("btnPolicyNext").onclick=()=>{
     alert("Compte créé ! Connecte-toi maintenant.");
   }
 };
-function openEdit(){
+let firstAuthCheck = true;
+onAuthStateChanged(auth, user=>{
+  if(!firstAuthCheck) return;
+  firstAuthCheck = false;
+  if(user){
+    ['loginScreen','signupScreen','codeScreen','profileScreen','termsScreen','policyScreen'].forEach(id=>{
+      const e = document.getElementById(id);
+      if(e) e.style.display = 'none';
+    });
+  } else {
+    showAuth('loginScreen');
+  }
+});function openEdit(){
   document.getElementById('editOverlay').classList.add('show');
   const savedName = localStorage.getItem('profileName');
   const savedPhoto = localStorage.getItem('profilePhoto');
@@ -642,6 +654,7 @@ function openEdit(){
 function closeEdit(){
   document.getElementById('editOverlay').classList.remove('show');
 }
+applyProfile();
 
 function saveProfile(){
   const name = document.getElementById('editName').value.trim();
@@ -658,8 +671,16 @@ function applyProfile(){
   document.querySelectorAll('.profile-name, .profile-info h2, .user-name').forEach(el=>{
     if(name) el.textContent = name;
   });
-  document.querySelectorAll('.profile-avatar, .profile-pic, .avatar img').forEach(el=>{
-    if(photo) el.src = photo;
+document.querySelectorAll('.profile-avatar, .profile-pic, .avatar img, #bigAvatar, #homeAvatar').forEach(el=>{
+    if(photo){
+      if(el.tagName === 'IMG'){ el.src = photo; }
+      else {
+        el.textContent = '';
+        el.style.backgroundImage = "url(" + photo + ")";
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+      }
+    }
   });
 }
 
