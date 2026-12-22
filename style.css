@@ -673,7 +673,7 @@ header {
         margin: auto;
         border-left: 1px solid #222;
         border-right: 1px solid #222;
-    }
+    }}
 
     #chatPage {
         max-width: 500px;
@@ -828,7 +828,7 @@ header {
   cursor:pointer;
 }
 .edit-cancel{background:#2a3942;color:#e9edef}
-.edit-save{background:#00a884;color:#111b21
+.edit-save{background:#00a884;color:#111b21}
 edit-overlay{
   background:rgba(0,0,0,.75) !important;
 }
@@ -947,3 +947,4 @@ edit-overlay{
   transform:translateX(-50%);
   box-shadow:0 0 0 100vmax #000;
 }
+.hidden { display: none !important; }

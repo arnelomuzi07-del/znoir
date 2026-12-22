@@ -974,3 +974,44 @@ function showUpdates(status){
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
+window.addMessage = function () {
+  let ecran = document.getElementById("rechercheAmi");
+  if (!ecran) {
+    ecran = document.createElement("div");
+    ecran.id = "rechercheAmi";
+    ecran.style.cssText = "position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;box-sizing:border-boxbackground:#0b0b0f;color:#fff;z-index:9999;padding:16px;font-family:sans-serif";
+    ecran.innerHTML = `
+      <button id="fermerRecherche" style="background:none;border:none;color:#fff;font-size:22px">←</button>
+      <h3>Nouvelle discussion</h3>
+      <input id="champRecherche" placeholder="Rechercher un nom ZNoir..."
+        style="width:100%;padding:12px;border-radius:12px;border:none;background:#1c1c22;color:#fff;box-sizing:border-box">
+      <div id="resultatsRecherche" style="margin-top:16px"></div>`;
+    document.body.appendChild(ecran);
+
+    document.getElementById("fermerRecherche").onclick = () => ecran.style.display = "none";
+
+    document.getElementById("champRecherche").addEventListener("input", async (e) => {
+      const terme = e.target.value.trim().toLowerCase();
+      const zone = document.getElementById("resultatsRecherche");
+      if (terme.length < 2) { zone.innerHTML = ""; return; }
+
+      const q = query(collection(db, "users"),
+        where("username", ">=", terme),
+        where("username", "<=", terme + "\uf8ff"));
+      const snap = await getDocs(q);
+
+      zone.innerHTML = snap.empty ? "<p>Aucun compte trouvé</p>" : "";
+      snap.forEach((docu) => {
+        const u = docu.data();
+        const ligne = document.createElement("div");
+        ligne.textContent = u.username;
+        ligne.style.cssText = "padding:14px;margin:8px 0;border-radius:12px;background:#1c1c22;cursor:pointer";
+        ligne.onclick = () => alert("Ouvrir la discussion avec " + u.username);
+        zone.appendChild(ligne);
+      });
+    });
+  }
+  ecran.style.display = "block";
+  document.getElementById("champRecherche").focus();
+};
+window.login = login;
