@@ -36,16 +36,25 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, on
 
 const db = getFirestore(app);
 const auth = getAuth(app);
-window.forgotPassword = async () => {
-  const email = document.getElementById('loginEmail')?.value.trim() || prompt("Entre ton email :");
-  if (!email) return;
+window.forgotPassword = () => {
+  document.getElementById('forgotEmail').value = document.getElementById('loginEmail')?.value.trim() || '';
+  document.getElementById('forgotModal').style.display = 'flex';
+};
+window.closeForgot = () => {
+  document.getElementById('forgotModal').style.display = 'none';
+};
+window.sendForgot = async () => {
+  const email = document.getElementById('forgotEmail').value.trim();
+  if (!email) { alert("Entre ton e-mail"); return; }
   try {
     await sendPasswordResetEmail(auth, email);
-    alert("Email envoyé ! Vérifie ta boîte mail pour réinitialiser ton mot de passe.");
+    closeForgot();
+    alert("E-mail envoyé ! Vérifie ta boîte mail.");
   } catch (e) {
     alert("Erreur : " + e.message);
   }
 };
+
 window.logout = async () => {
   await signOut(auth);
   localStorage.removeItem('zmolr_user');

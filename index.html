@@ -261,7 +261,7 @@
 
     <button class="login-btn" onclick="login()">Se connecter</button>
 
-    <a class="login-link" href="#" onclick="forgotPass(); return false;">Mot de passe oublié ?</a>
+    <a class="login-link" href="#" onclick="forgotPassword(); return false;">Mot de passe oublié ?</a>
 
     <p class="login-register">
       Vous n'avez pas de compte ?
@@ -274,7 +274,17 @@
     </select>
   </div>
 </div>
-
+<div id="forgotModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#1c1c1e;color:#fff;border-radius:28px;padding:24px;width:100%;max-width:360px;font-family:sans-serif">
+    <h3 style="margin:0 0 8px;font-size:22px;color:#fff">Mot de passe oublié</h3>
+    <p style="margin:0 0 16px;color:#aaa;font-size:14px">Entre ton e-mail, on t'envoie un lien pour créer un nouveau mot de passe.</p>
+    <input id="forgotEmail" type="email" placeholder="E-mail" style="width:100%;box-sizing:border-box;padding:14px;background:#2c2c2e;color:#fff;border:1px solid #444;border-radius:12px;font-size:16px">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">
+      <button onclick="closeForgot()" style="border:none;background:none;color:#4da3ff;font-weight:bold;padding:10px 14px;border-radius:20px">Annuler</button>
+      <button onclick="sendForgot()" style="border:none;background:#0b57d0;color:#fff;font-weight:bold;padding:10px 20px;border-radius:20px">Envoyer</button>
+    </div>
+  </div>
+</div>
 <div id="registerScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
