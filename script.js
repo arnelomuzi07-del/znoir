@@ -26,9 +26,31 @@ import {
     addDoc,
     onSnapshot,
     serverTimestamp,
+    doc,
+    setDoc,
+    getDocs,
+    query,
+    where,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const db = getFirestore(app);
+const auth = getAuth(app);
+window.logout = async () => {
+  await signOut(auth);
+  localStorage.removeItem('zmolr_user');
+  location.reload();
+};onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('homePage').style.display = 'block';
+    currentUser = user;
+    loadUsers();
+  } else {
+    document.getElementById('homePage').style.display = 'none';
+    showAuth('loginScreen');
+  }
+});
 const messagesRef = collection(db, "messages");
 const analytics = getAnalytics(app);
 const search = document.getElementById("search");
@@ -42,7 +64,24 @@ let userName = "Arnel";
 let currentFriend = "";
 let mediaRecorder = null;
 let audioChunks = [];
-
+let currentUser = null;
+let currentFriendId = "";
+let unsubscribeMessages = null;
+async function loadUsers() {
+  const snap = await getDocs(collection(db, "users"));
+  messages.innerHTML = "";
+  snap.forEach((docSnap) => {
+    if (docSnap.id === currentUser.uid) return;
+    const data = docSnap.data();
+    const name = data.name || data.email || "Utilisateur";
+    const div = document.createElement("div");
+    div.className = "message";
+    div.innerHTML = '<img src="https://ui-avatars.com/api/?name' + encodeURIComponent(name) + '"><div><h3>' + name + '</h3><p>Appuie pour discuter</p></div>';
+    div.onclick = () => openChat(name, docSnap.id);
+    messages.appendChild(div);
+  });
+search.dispatchEvent(new Event("input"));
+}
 // RECHERCHE DES UTILISATEURS
 search.addEventListener("input", function() {
     const value = search.value.toLowerCase();
@@ -400,16 +439,30 @@ function addMessage() {
     search.value = "";
     search.dispatchEvent(new Event("input"));
 }
-function login(){
+let authMode = "login";
+async function login(){
   const id = document.getElementById("loginId").value.trim();
-  const pass = document.getElementById("loginPass").value.trim();
-  if(!id || !pass){ alert("Remplis le numéro/e-mail et le mot de passe"); return; }
-  localStorage.setItem("znoir_user", id);
-  termsMode = "login";
-  showAuth("termsScreen");
+  const pass = document.getElementById("loginPass").value;
+  if(!id || !pass){ alert("Remplis l'e-mail et le mot de passe"); return; }
+  try{
+    if(authMode === "register"){
+      await createUserWithEmailAndPassword(auth, id, pass);
+      alert("Compte créé avec succès !");
+    } else {
+      await signInWithEmailAndPassword(auth, id, pass);
+    }
+    localStorage.setItem("znoir_user", id);
+    termsMode = "login";
+    showAuth("termsScreen");
+  }catch(e){
+    alert("Erreur : " + e.message);
+  }
 }
-function forgotPass(){ alert("Mot de passe oublié : bientôt"); }
-function showRegister(){ alert("Inscription : on la crée après"); }
+function forgotPass(){ alert("Mot de passe oublié : fonction bientôt disponible"); }
+function showRegister(){
+  authMode = "register";
+  alert("Mode inscription : écris ton e-mail et un mot de passe de 6 caractères minimum, puis clique sur le bouton Se connecter");
+}
 let termsMode = "register";
 function changeLang(lang){ localStorage.setItem("znoir_lang", lang); }
 
@@ -435,13 +488,30 @@ window.togglePass=(id,btn)=>{
 document.getElementById("goRegister").onclick=e=>{e.preventDefault();showAuth("registerScreen");};
 document.querySelectorAll(".backLogin").forEach(a=>a.onclick=e=>{e.preventDefault();showAuth("loginScreen");});
 
-document.getElementById("btnCreate").onclick=()=>{
-  const name=regName.value.trim(), contact=regContact.value.trim(), pass=regPass.value;
-  const gender=document.querySelector('input[name="gender"]:checked');
-  const strong=/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(pass);
-  if(!name||!regBirth.value||!gender||!contact) return regError.textContent="Remplis tous les champs.";
-  if(!strong) return regError.textContent="Mot de passe faible : 8 caractères, lettres, chiffres et symboles.";
-  regError.textContent=""; codeTo.textContent=contact; showAuth("codeScreen");
+document.getElementById("btnCreate").onclick = async () => {
+  const name = regName.value.trim(), contact = regContact.value.trim(), pass = regPass.value;
+  const gender = document.querySelector('input[name="gender"]:checked');
+  const strong = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(pass);
+  if(!name || !regBirth.value || !gender || !contact) return regError.textContent = "Remplis tous les champs";
+  if(!strong) return regError.textContent = "Mot de passe faible : 8 caractères, lettre, chiffre et symbole";
+  regError.textContent = "Création du compte...";
+  try{
+    await createUserWithEmailAndPassword(auth, contact, pass);
+    await setDoc(doc(db, "users", auth.currentUser.uid), {
+      name: name,
+      nameLower: name.toLowerCase(),
+      email: contact,
+      birth: regBirth.value,
+      gender: gender.value,
+      createdAt: serverTimestamp()
+    });
+    localStorage.setItem("znoir_user", contact);
+    localStorage.setItem("znoir_name", name);
+    regError.textContent = "";
+    showAuth("profileScreen");
+  }catch(e){
+    regError.textContent = "Erreur : " + e.message;
+  }
 };
 document.getElementById("btnConfirmCode").onclick=()=>{
   if(!/^\d{6}$/.test(confirmCode.value)) return codeError.textContent="Entre un code de 6 chiffres.";
