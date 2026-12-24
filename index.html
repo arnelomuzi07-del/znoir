@@ -37,32 +37,7 @@
 
     <div class="messages" id="messages">
 
-        <div class="message" onclick="openChat('Jean')">
-            <div class="avatar">J</div>
-            <div class="message-info">
-                <h3>Jean</h3>
-                <p>Salut, comment vas-tu ?</p>
-            </div>
-            <div class="time">Hier</div>
-        </div>
-
-        <div class="message" onclick="openChat('Marie')">
-            <div class="avatar">M</div>
-            <div class="message-info">
-                <h3>Marie</h3>
-                <p>On se parle demain !</p>
-            </div>
-            <div class="time">Hier</div>
-        </div>
-
-        <div class="message" onclick="openChat('Patrick')">
-            <div class="avatar">P</div>
-            <div class="message-info">
-                <h3>Patrick</h3>
-                <p>Merci beaucoup !</p>
-            </div>
-            <div class="time">Lundi</div>
-        </div>
+<p id="emptyChats" style="text-align:center;color:#888;margin-top:40px">Aucune discussion pour le moment.<br>Appuie sur + pour ajouter un ami.</p>
 
     </div>
 
@@ -369,11 +344,38 @@
 <div id="codeScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Confirme ton e-mail ou ton numéro</p>
-    <p class="authText">Entre le code de 6 chiffres envoyé à<br><b id="codeTo"></b></p>
-    <input id="confirmCode" type="text" inputmode="numeric" maxlength="6" placeholder="------" class="codeInput">
-    <p id="codeError" class="authError"></p>
-    <button id="btnConfirmCode" class="btnLogin">Valider</button>
+    <p class="subtitle">Vérifie ton e-mail</p>
+    <p class="authText">On t'a envoyé un lien de confirmation à<br><b id="codeTo"></b></p>
+    <p style="font-size:40px;margin:20px 0">⏳</p>
+    <p class="authText">Ouvre ton Gmail et clique sur le lien.<br>Cette page passera à la suite toute seule.</p>
+  </div>
+</div>
+
+<div id="passwordScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Crée ton mot de passe</p>
+    <input id="newPassword" type="password" placeholder="Nouveau mot de passe">
+    <input id="confirmNewPassword" type="password" placeholder="Confirme le mot de passe">
+    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles</small>
+    <p id="passError" class="authError"></p>
+    <button id="btnSetPassword" class="btnLogin">Suivant</button>
+  </div>
+</div>
+
+<div id="termsScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Conditions d'utilisation</p>
+    <div style="max-height:220px;overflow-y:auto;text-align:left;font-size:14px;padding:10px;border:1px solid #333;border-radius:10px">
+      <p>Bienvenue sur Z NOIR. En utilisant l'application, tu acceptes de respecter les autres utilisateurs, de ne pas publier de contenu illégal, violent ou haineux, et de garder ton compte en sécurité. Z NOIR peut suspendre tout compte qui ne respecte pas ces règles.</p>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin:15px 0;text-align:left">
+      <input id="acceptTerms" type="checkbox">
+      <span>J'accepte les conditions d'utilisation</span>
+    </label>
+    <p id="termsError" class="authError"></p>
+    <button id="btnAcceptTerms" class="btnLogin">Suivant</button>
   </div>
 </div>
 <div id="profileScreen" class="authScreen" style="display:none">

@@ -28,6 +28,7 @@ import {
     serverTimestamp,
     doc,
     setDoc,
+    updateDoc,
     getDocs,
     query,
     where,
@@ -131,16 +132,65 @@ window.logout = async () => {
   localStorage.removeItem('zmolr_user');
   location.reload();
 };onAuthStateChanged(auth, (user) => {
-  if (user) {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('homePage').style.display = 'block';
+if (user) {
     currentUser = user;
-    loadUsers();
+    const onboarded = localStorage.getItem('znoir_onboarded_' + user.uid);
+    if (!user.emailVerified) {
+      document.getElementById('homePage').style.display = 'none';
+      document.getElementById('codeTo').textContent = user.email;
+      showAuth('codeScreen');
+      if (!window._verifyTimer) {
+        window._verifyTimer = setInterval(async () => {
+          await auth.currentUser.reload();
+          if (auth.currentUser.emailVerified) {
+            clearInterval(window._verifyTimer);
+            window._verifyTimer = null;
+            showAuth('passwordScreen');
+          }
+        }, 3000);
+      }
+    } else if (!onboarded) {
+      document.getElementById('homePage').style.display = 'none';
+      showAuth('passwordScreen');
+    } else {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('homePage').style.display = 'block';
+      loadUsers();
+    }
+
   } else {
     document.getElementById('homePage').style.display = 'none';
     showAuth('loginScreen');
   }
 });
+document.getElementById('btnSetPassword').onclick = () => {
+  const p1 = document.getElementById('newPassword').value;
+  const p2 = document.getElementById('confirmNewPassword').value;
+  const err = document.getElementById('passError');
+  if (p1.length < 8) {
+    err.textContent = "8 caracteres minimum.";
+    return;
+  }
+  if (p1 !== p2) {
+    err.textContent = "Les mots de passe ne correspondent pas.";
+    return;
+  }
+  err.textContent = "";
+  showAuth('termsScreen');
+};
+
+
+document.getElementById('btnAcceptTerms').onclick = () => {
+  const err = document.getElementById('termsError');
+  if (!document.getElementById('acceptTerms').checked) {
+    err.textContent = "Tu dois accepter les conditions.";
+    return;
+  }
+  err.textContent = "";
+  if (currentUser) localStorage.setItem('znoir_onboarded_' + currentUser.uid, '1');
+  document.querySelectorAll('.authScreen').forEach(s => s.style.display = 'none');
+  document.getElementById('homePage').style.display = 'block';
+};
 const messagesRef = collection(db, "messages");
 const analytics = getAnalytics(app);
 const search = document.getElementById("search");
@@ -163,10 +213,10 @@ async function loadUsers() {
   snap.forEach((docSnap) => {
     if (docSnap.id === currentUser.uid) return;
     const data = docSnap.data();
-    const name = data.name || data.email || "Utilisateur";
+    const name = data.name || data.email || "Utilisateur"; const avatar = data.photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name);
     const div = document.createElement("div");
     div.className = "message";
-    div.innerHTML = '<img src="https://ui-avatars.com/api/?name' + encodeURIComponent(name) + '"><div><h3>' + name + '</h3><p>Appuie pour discuter</p></div>';
+    div.innerHTML = '<img src="' + avatar + '"><div><b>' + name + '</b><p>' + (data.bio || "") + '</p></div>';
     div.onclick = () => openChat(name, docSnap.id);
     messages.appendChild(div);
   });
@@ -615,7 +665,21 @@ document.getElementById("btnConfirmCode").onclick=()=>{
   codeError.textContent=""; showAuth("profileScreen");
 };
 profilePhoto.onchange=()=>{ if(profilePhoto.files[0]) profilePreview.src=URL.createObjectURL(profilePhoto.files[0]); };
-document.getElementById("btnProfileNext").onclick=()=>showAuth("termsScreen");
+document.getElementById("btnProfileNext").onclick=async()=>{
+  const file=profilePhoto.files[0];
+  if(file && auth.currentUser){
+    const img=new Image();
+    img.src=URL.createObjectURL(file);
+    await img.decode();
+    const canvas=document.createElement("canvas");
+    canvas.width=200; canvas.height=200;
+    canvas.getContext("2d").drawImage(img,0,0,200,200);
+    const photo=canvas.toDataURL("image/jpeg",0.7);
+    await updateDoc(doc(db,"users",auth.currentUser.uid),{photo:photo});
+    localStorage.setItem("profilePhoto",photo);
+  }
+  showAuth("termsScreen");
+};
 document.getElementById("btnTermsNext").onclick=()=>{
   if(!acceptTerms.checked) return termsError.textContent="Coche la case pour continuer.";
   termsError.textContent="";
