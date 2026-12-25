@@ -708,7 +708,8 @@ document.getElementById("btnCreate").onclick = async () => {
   if(!strong) return regError.textContent = "Mot de passe faible : 8 caractères, lettre, chiffre et symbole";
   regError.textContent = "Création du compte...";
   try{
-    await createUserWithEmailAndPassword(auth, contact, pass);
+    const email = contact.includes('@') ? contact : contact.replace(/[^0-9]/g,'') + '@znoir.app';
+    await createUserWithEmailAndPassword(auth, email, pass);
     await setDoc(doc(db, "users", auth.currentUser.uid), {
       name: name,
       nameLower: name.toLowerCase(),
