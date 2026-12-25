@@ -28,15 +28,41 @@ import {
     serverTimestamp,
     doc,
     setDoc,
+    getDoc,
     updateDoc,
     getDocs,
     query,
     where,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { getAuth, confirmPasswordReset, verifyPasswordResetCode, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, RecaptchaVerifier,linkWithPhoneNumber, confirmPasswordReset, verifyPasswordResetCode, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const db = getFirestore(app);
 const auth = getAuth(app);
+let confirmationResult = null;
+document.getElementById('btnSendCode').onclick = async () => {
+  const phone = document.getElementById('phoneNumber').value.trim().replace(/\s/g,'');
+  const err = document.getElementById('phoneError');
+  if (!phone.startsWith('+')) { err.textContent = 'Numéro avec +243 devant.'; return; }
+  err.textContent = 'Envoi du SMS...';
+  try {
+    if (!window.recaptchaVerifier) {
+      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', { size: 'invisible' });
+    }
+    confirmationResult = await linkWithPhoneNumber(auth.currentUser, phone, window.recaptchaVerifier);
+    err.textContent = 'Code envoyé par SMS.';
+    document.getElementById('smsCode').style.display = 'block';
+    document.getElementById('btnVerifyCode').style.display = 'block';
+  } catch(e) { err.textContent = e.message; }
+};
+document.getElementById('btnVerifyCode').onclick = async () => {
+  const code = document.getElementById('smsCode').value.trim();
+  const err = document.getElementById('phoneError');
+  try {
+    await confirmationResult.confirm(code);
+    await updateDoc(doc(db,'users',auth.currentUser.uid), { phone: auth.currentUser.phoneNumber });
+    showAuth('termsScreen');
+  } catch(e) { err.textContent = 'Code incorrect.'; }
+};
 window.forgotPassword = () => {
   document.getElementById('findEmail').value = document.getElementById('loginId').value || '';
   showAuth('findScreen');
@@ -134,6 +160,18 @@ window.logout = async () => {
 };onAuthStateChanged(auth, (user) => {
 if (user) {
     currentUser = user;
+    getDoc(doc(db, "users", user.uid)).then((snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.name) {
+          userName = data.name;
+          localStorage.setItem("profileName", data.name);
+        }
+        if (data.bio) localStorage.setItem("profileBio", data.bio);
+        if (data.photo) localStorage.setItem("profilePhoto", data.photo);
+      }
+      applyProfile();
+    }).catch(() => applyProfile());
     const onboarded = localStorage.getItem('znoir_onboarded_' + user.uid);
     if (!user.emailVerified) {
       document.getElementById('homePage').style.display = 'none';
@@ -176,7 +214,7 @@ document.getElementById('btnSetPassword').onclick = () => {
     return;
   }
   err.textContent = "";
-  showAuth('termsScreen');
+  showAuth('phoneScreen');
 };
 
 
@@ -200,27 +238,49 @@ const homePage = document.getElementById("homePage");
 const profilePage = document.getElementById("profilePage");
 const chatPage = document.getElementById("chatPage");
 
-let userName = "Arnel";
+let userName = "Utilisateur";
+const netBanner = document.createElement("div");
+netBanner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:9999;text-align:center;padding:10px;font-weight:bold;color:#fff;display:none;font-family:sans-serif;";
+document.body.appendChild(netBanner);
+function showNetBanner(text, color, autoHide) {
+  netBanner.textContent = text;
+  netBanner.style.background = color;
+  netBanner.style.display = "block";
+  if (autoHide) setTimeout(() => { netBanner.style.display = "none"; }, 2500);
+}
+window.addEventListener("offline", () => showNetBanner("Connexion n'est pas bonne", "#d32f2f", false));
+window.addEventListener("online", () => showNetBanner("Connexion rétablie", "#2e7d32", true));
+if (!navigator.onLine) showNetBanner("Connexion n'est pas bonne", "#d32f2f", false);
 let currentFriend = "";
 let mediaRecorder = null;
 let audioChunks = [];
 let currentUser = null;
 let currentFriendId = "";
 let unsubscribeMessages = null;
+let unsubscribeChats = null;
 async function loadUsers() {
-  const snap = await getDocs(collection(db, "users"));
-  messages.innerHTML = "";
-  snap.forEach((docSnap) => {
-    if (docSnap.id === currentUser.uid) return;
-    const data = docSnap.data();
-    const name = data.name || data.email || "Utilisateur"; const avatar = data.photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(name);
-    const div = document.createElement("div");
-    div.className = "message";
-    div.innerHTML = '<img src="' + avatar + '"><div><b>' + name + '</b><p>' + (data.bio || "") + '</p></div>';
-    div.onclick = () => openChat(name, docSnap.id);
-    messages.appendChild(div);
+  if (!currentUser) return;
+  if (unsubscribeChats) unsubscribeChats();
+  const q = query(collection(db, "chats"), where("participants", "array-contains", currentUser.uid));
+  unsubscribeChats = onSnapshot(q, (snap) => {
+    messages.innerHTML = "";
+    if (snap.empty) {
+      messages.innerHTML = '<p style="text-align:center;padding:20px;opacity:.6">Aucune discussion.<br>Appuie sur + pour chercher quelqu\'un.</p>';
+      return;
+    }
+    snap.forEach((docSnap) => {
+      const data = docSnap.data();
+      const otherId = data.participants.find(id => id !== currentUser.uid);
+      const name = (data.names && data.names[otherId]) || "Utilisateur";
+      const avatar = (data.photos && data.photos[otherId]) || "https://via.placeholder.com/50";
+      const div = document.createElement("div");
+      div.className = "message";
+      div.innerHTML = '<img src="' + avatar + '"><div><b>' + name + '</b><p>' + (data.lastMessage || "") + '</p></div>';
+      div.onclick = () => openChat(name, otherId);
+      messages.appendChild(div);
+    });
+    search.dispatchEvent(new Event("input"));
   });
-search.dispatchEvent(new Event("input"));
 }
 // RECHERCHE DES UTILISATEURS
 search.addEventListener("input", function() {
@@ -329,25 +389,36 @@ function openSetting(name) {
 window.openSetting = openSetting;
 
 // OUVRIR UNE CONVERSATION
-function openChat(name) {
-    currentFriend = name;
-
-    document.getElementById("chatName").textContent = name;
-    document.getElementById("chatAvatar").textContent =
-        name.charAt(0).toUpperCase();
-
-    homePage.classList.add("hidden");
-    profilePage.classList.add("hidden");
-    chatPage.classList.remove("hidden");
-
-    document.getElementById("chatMenu").classList.add("hidden");
-    document.getElementById("emojiPanel").classList.add("hidden");
-
-    document.getElementById("chatMessages").scrollTop = 0;
-
-    window.scrollTo(0, 0);
+function getChatId() {
+  return [currentUser.uid, currentFriendId].sort().join("_");
 }
-window.openChat = openChat;
+function openChat(name, id) {
+  currentFriend = name;
+  currentFriendId = id;
+  document.getElementById("chatName").textContent = name;
+  document.getElementById("chatAvatar").textContent = name.charAt(0).toUpperCase();
+  homePage.classList.add("hidden");
+  profilePage.classList.add("hidden");
+  chatPage.classList.remove("hidden");
+  document.getElementById("chatMenu").classList.add("hidden");
+  document.getElementById("emojiPanel").classList.add("hidden");
+  const chatBox = document.getElementById("chatMessages");
+  chatBox.innerHTML = "";
+  if (unsubscribeMessages) unsubscribeMessages();
+  const q = query(collection(db, "chats", getChatId(), "messages"));
+  unsubscribeMessages = onSnapshot(q, (snap) => {
+    chatBox.innerHTML = "";
+    let list = [];
+    snap.forEach((d) => list.push(d.data()));
+    list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    list.forEach((m) => {
+      addBubble(m.text || "", m.senderId === currentUser.uid ? "sent" : "received");
+    });
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+  window.scrollTo(0, 0);
+}
+
 
 // RETOUR AUX MESSAGES
 function closeChat() {
@@ -544,41 +615,35 @@ function startCall(type) {
 }
 
 // AJOUTER UN UTILISATEUR
-function addMessage() {
-    const name = prompt("Nom du nouvel utilisateur :");
-
-    if (!name || !name.trim()) return;
-
-    const cleanName = name.trim();
-
-    const message = document.createElement("div");
-    message.className = "message";
-    message.onclick = () => openChat(cleanName);
-
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = cleanName.charAt(0).toUpperCase();
-
-    const info = document.createElement("div");
-    info.className = "message-info";
-
-    const title = document.createElement("h3");
-    title.textContent = cleanName;
-
-    const preview = document.createElement("p");
-    preview.textContent = "Nouvelle conversation";
-
-    info.appendChild(title);
-    info.appendChild(preview);
-
-    message.appendChild(avatar);
-    message.appendChild(info);
-
-    messages.insertBefore(message, messages.firstChild);
-
-    search.value = "";
-    search.dispatchEvent(new Event("input"));
+async function addMessage() {
+  const name = prompt("Nom de la personne ?");
+  if (!name) return;
+  const clean = name.trim().toLowerCase();
+  if (!clean) return;
+  const snap = await getDocs(collection(db, "users"));
+  let found = [];
+  snap.forEach((d) => {
+    if (d.id === currentUser.uid) return;
+    const data = d.data();
+    const n = (data.name || "").toLowerCase();
+    if (n.includes(clean)) found.push({ id: d.id, ...data });
+  });
+  if (found.length === 0) {
+    alert("Aucun utilisateur trouvé avec ce nom.");
+    return;
+  }
+  messages.innerHTML = "";
+  found.forEach((u) => {
+    const display = u.name || u.email || "Utilisateur";
+    const avatar = u.photo || "https://via.placeholder.com/50";
+    const div = document.createElement("div");
+    div.className = "message";
+    div.innerHTML = '<img src="' + avatar + '"><div><b>' + display + '</b><p>Appuie pour discuter</p></div>';
+    div.onclick = () => openChat(display, u.id);
+    messages.appendChild(div);
+  });
 }
+
 let authMode = "login";
 async function login(){
   const id = document.getElementById("loginId").value.trim();
