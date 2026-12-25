@@ -173,8 +173,7 @@ if (user) {
       applyProfile();
     }).catch(() => applyProfile());
     const onboarded = localStorage.getItem('znoir_onboarded_' + user.uid);
-    if (!user.emailVerified) {
-      document.getElementById('homePage').style.display = 'none';
+    if (false) {
       document.getElementById('codeTo').textContent = user.email;
       showAuth('codeScreen');
       if (!window._verifyTimer) {
