@@ -38,6 +38,7 @@ import { getAuth, RecaptchaVerifier,linkWithPhoneNumber, confirmPasswordReset, v
 
 const db = getFirestore(app);
 const auth = getAuth(app);
+auth.settings.appVerificationDisabledForTesting = true; // TEST seulement, a enlever pour les vrais SMS
 let confirmationResult = null;
 document.getElementById('btnSendCode').onclick = async () => {
   const phone = document.getElementById('phoneNumber').value.trim().replace(/\s/g,'');
@@ -59,9 +60,8 @@ document.getElementById('btnVerifyCode').onclick = async () => {
   const err = document.getElementById('phoneError');
   try {
     await confirmationResult.confirm(code);
-    await updateDoc(doc(db,'users',auth.currentUser.uid), { phone: auth.currentUser.phoneNumber });
-    showAuth('termsScreen');
-  } catch(e) { err.textContent = 'Code incorrect.'; }
+    await setDoc(doc(db,'users',auth.currentUser.uid), { phone: auth.currentUser.phoneNumber }, { merge: true });
+    showAuth('termsScreen');  } catch(e) { err.textContent = 'Code incorrect.'; }
 };
 window.forgotPassword = () => {
   document.getElementById('findEmail').value = document.getElementById('loginId').value || '';
@@ -647,19 +647,19 @@ async function addMessage() {
 let authMode = "login";
 async function login(){
   const id = document.getElementById("loginId").value.trim();
+  const email = id.includes('@') ? id : id.replace(/[^0-9]/g,'') + '@znoir.app';
   const pass = document.getElementById("loginPass").value;
   if(!id || !pass){ alert("Remplis l'e-mail et le mot de passe"); return; }
   try{
     if(authMode === "register"){
-      await createUserWithEmailAndPassword(auth, id, pass);
+      await createUserWithEmailAndPassword(auth, email, pass);
       alert("Compte créé avec succès !");
     } else {
-      await signInWithEmailAndPassword(auth, id, pass);
+      await signInWithEmailAndPassword(auth, email, pass);
     }
     localStorage.setItem("znoir_user", id);
     termsMode = "login";
-    showAuth("termsScreen");
-  }catch(e){
+    showAuth(authMode === "register" ? "phoneScreen" : "termsScreen");  }catch(e){
     alert("Erreur : " + e.message);
   }}async function forgotPass(){
   const email = prompt("Entre ton e-mail :");

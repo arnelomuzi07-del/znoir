@@ -231,7 +231,7 @@
     <h1 class="logo">Z NOIR</h1>
     <p class="login-sub">Bienvenue</p>
 
-    <input id="loginId" type="text" placeholder="Numéro ou e-mail">
+    <input id="loginId" type="text" placeholder="Numéro de telephone">
     <input id="loginPass" type="password" placeholder="Mot de passe">
 
     <button class="login-btn" onclick="login()">Se connecter</button>
@@ -362,7 +362,18 @@
     <button id="btnSetPassword" class="btnLogin">Suivant</button>
   </div>
 </div>
-
+<div id="phoneScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Ton numéro de téléphone</p>
+    <input id="phoneNumber" type="tel" placeholder="+243 8XX XXX XXX">
+    <div id="recaptcha"></div>
+    <button id="btnSendCode" class="btnLogin">Recevoir le code SMS</button>
+    <input id="smsCode" type="number" placeholder="Code à 6 chiffres" style="display:none">
+    <button id="btnVerifyCode" class="btnLogin" style="display:none">Vérifier le code</button>
+    <p id="phoneError" class="authError"></p>
+  </div>
+</div>
 <div id="termsScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
