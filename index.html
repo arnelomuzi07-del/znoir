@@ -10,7 +10,18 @@
 </head>
 <body>
 
-<main id="homePage" style="display:none">
+<main id="zflashPage" class="hidden">
+<header class="profile-header"><div class="profile-heading"><button class="back-button" onclick="closeZFlash()">‹</button><h2>ZFlash</h2></div></header>
+<div class="profile" onclick="document.getElementById('zflashInput').click()"><div class="profile-avatar" id="zflashMyAvatar">?</div><div class="profile-info"><h3>Mon ZFlash</h3><p>Appuyer pour ajouter</p></div><div style="margin-left:auto;font-size:28px">+</div></div>
+<div class="section-title">Mises à jour récentes</div>
+<div id="zflashList"></div>
+<input type="file" id="zflashInput" accept="image/*" class="hidden">
+</main>
+<div id="zflashViewer" class="hidden" style="position:fixed;inset:0;background:#000;z-index:9999">
+<div style="display:flex;align-items:center;gap:10px;padding:14px;color:#fff"><div class="profile-avatar" id="zflashViewerAvatar">?</div><b id="zflashViewerName"></b><button onclick="closeZFlashViewer()" style="margin-left:auto;background:none;border:none;color:#fff;font-size:28px">✕</button></div>
+<img id="zflashViewerImg" style="width:100%;height:calc(100% - 80px);object-fit:contain">
+</div>
+  <main id="homePage" style="display:none">
   <header><div class="logo">Z NOIR</div></header>
   <div class="search-container"><div class="search-box">
     <span>⌕</span>
@@ -19,6 +30,7 @@
   <div class="profile" onclick="openProfile()">
     <div class="profile-avatar" id="homeAvatar">?</div>
     <div class="profile-info"><h3 id="homeName">Chargement...</h3><p>Mon profil ›</p></div>
+    <button id="zflashAddBtn" onclick="event.stopPropagation();openZFlash()" style="margin-left:auto;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex-shrink:0">+</button>
   </div>
   <div class="section-title">Messages</div>
   <div class="messages" id="messages"></div>

@@ -956,3 +956,89 @@ window.addEventListener("online", () => showNet("Connexion rétablie", "#2e7d32"
 applyAppearance();
 applyAccessibility();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+// ---------- ZFLASH ----------
+let zflashMap = {};
+function zflashAvatar(el, photo, name) {
+if (photo) { el.innerHTML = ""; el.style.backgroundImage = "url(" + photo + ")"; el.style.backgroundSize = "cover"; el.style.backgroundPosition = "center"; }  else el.textContent = (name || "?")[0].toUpperCase();
+}
+window.openZFlash = () => {
+  homePage.style.display = "none";
+  $("zflashPage").classList.remove("hidden");
+  if (myProfile) zflashAvatar($("zflashMyAvatar"), myProfile.photo, myProfile.name);
+  window.scrollTo(0,0);
+};
+window.closeZFlash = () => {
+  $("zflashPage").classList.add("hidden");
+  homePage.style.display = "block";
+};
+let zflashCurrent = null;
+function setupZFlashBar(z) {
+  zflashCurrent = z;
+  let bar = $("zflashBar");
+  if (!bar) {
+    bar = document.createElement("div"); bar.id = "zflashBar";
+    bar.style.cssText = "position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;align-items:center;z-index:5";
+    bar.innerHTML = '<input id="zflashReply" placeholder="Répondre..." style="flex:1;padding:12px;border-radius:24px;border:1px solid #fff;background:transparent;color:#fff;outline:none"><button id="zflashSend" style="background:none;border:none;color:#fff;font-size:22px">➤</button><button id="zflashLike" style="background:none;border:none;font-size:28px">🤍</button>';
+    $("zflashViewer").appendChild(bar);
+    $("zflashLike").onclick = async () => {
+      const zz = zflashCurrent; if (!zz || zz.uid === currentUser.uid) return;
+      $("zflashLike").textContent = "❤️";
+      if (zz.id) { const u = {}; u["likes." + currentUser.uid] = true; updateDoc(doc(db, "zflash", zz.id), u).catch(() => {}); }
+      currentFriendId = zz.uid; currentFriend = zz.name;
+      sendToFirestore({ text: "❤️ a aimé ton Z Flash" }, "❤️ Z Flash");
+    };
+    $("zflashSend").onclick = () => {
+      const zz = zflashCurrent; const t = $("zflashReply").value.trim(); if (!zz || !t) return;
+      $("zflashReply").value = "";
+      currentFriendId = zz.uid; currentFriend = zz.name;
+      sendToFirestore({ text: "↩️ Z Flash : " + t }, t);
+      alert("Réponse envoyée ✅");
+    };
+  }
+  bar.style.display = (z.uid === currentUser.uid) ? "none" : "flex";
+  $("zflashLike").textContent = (z.likes && z.likes[currentUser.uid]) ? "❤️" : "🤍";
+}
+window.openZFlashViewer = (uid) => {
+  const z = zflashMap[uid]; if (!z) return false;
+  $("zflashViewerName").textContent = z.name || "";
+  $("zflashViewerImg").src = z.image;
+  zflashAvatar($("zflashViewerAvatar"), z.photo, z.name);
+  $("zflashViewer").classList.remove("hidden");setupZFlashBar(z);
+  return true;
+};
+window.closeZFlashViewer = () => $("zflashViewer").classList.add("hidden");
+$("zflashInput").addEventListener("change", function() {
+  const file = this.files[0]; if (!file || !currentUser) return;
+  const img = new Image();
+  img.onload = async () => {
+    const scale = Math.min(1, 720 / img.width);
+    const c = document.createElement("canvas");
+    c.width = img.width * scale; c.height = img.height * scale;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    await addDoc(collection(db, "zflash"), {
+      uid: currentUser.uid, name: myProfile.name || "", photo: myProfile.photo || "",
+      image: c.toDataURL("image/jpeg", 0.7),
+      createdAt: Date.now(), expiresAt: Date.now() + 86400000
+    });
+    alert("ZFlash publié ⚡");
+  };
+  img.src = URL.createObjectURL(file);
+  this.value = "";
+});
+onSnapshot(query(collection(db, "zflash"), where("expiresAt", ">", Date.now())), (snap) => {
+  zflashMap = {};
+snap.forEach(d => { const z = d.data(); z.id = d.id; if (!zflashMap[z.uid] || z.createdAt > zflashMap[z.uid].createdAt) zflashMap[z.uid] = z; });  const list = Object.values(zflashMap).filter(z => !currentUser || z.uid !== currentUser.uid).sort((a,b) => b.createdAt - a.createdAt);
+  $("zflashList").innerHTML = list.length ? "" : '<p style="padding:16px;opacity:.6">Aucun ZFlash pour le moment</p>';
+  list.forEach(z => {
+    const row = document.createElement("div"); row.className = "profile";
+row.innerHTML = '<div class="profile-avatar" style="border:3px solid #fff;box-shadow:0 0 0 2px #000">?</div><div class="profile-info"><h3></h3><p>' + new Date(z.createdAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) + '</p></div>';    row.querySelector("h3").textContent = z.name || "Utilisateur";
+    zflashAvatar(row.querySelector(".profile-avatar"), z.photo, z.name);
+    row.onclick = () => openZFlashViewer(z.uid);
+    $("zflashList").appendChild(row);
+  });
+  document.querySelectorAll("[data-zflash-uid]").forEach(el => {
+    const has = !!zflashMap[el.dataset.zflashUid];
+    el.style.border = has ? "3px solid transparent" : "";
+    el.style.background = has ? "linear-gradient(#000,#000) padding-box,conic-gradient(#000,#fff,#000,#fff,#000) border-box" : "";
+  });
+});
