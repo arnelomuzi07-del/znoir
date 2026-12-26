@@ -1,323 +1,123 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <title>Z NOIR</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Z NOIR</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 </head>
-
 <body>
 
-<!-- ACCUEIL -->
-<main id="homePage">
-    <header>
-        <div class="logo">Z NOIR</div>
-    </header>
-
-    <div class="search-container">
-        <div class="search-box">
-            <span>⌕</span>
-            <input type="search" id="search"
-                placeholder="Rechercher un utilisateur...">
-        </div>
-    </div>
-
-    <div class="profile" onclick="openProfile()">
-        <div class="profile-avatar" id="homeAvatar">A</div>
-        <div class="profile-info">
-            <h3 id="homeName">Arnel</h3>
-            <p>Mon profil ›</p>
-        </div>
-    </div>
-
-    <div class="section-title">Messages</div>
-
-    <div class="messages" id="messages">
-
-<p id="emptyChats" style="text-align:center;color:#888;margin-top:40px">Aucune discussion pour le moment.<br>Appuie sur + pour ajouter un ami.</p>
-
-    </div>
-
-    <button class="add-button" onclick="addMessage()">
-        + Ajouter
-    </button>
+<main id="homePage" style="display:none">
+  <header><div class="logo">Z NOIR</div></header>
+  <div class="search-container"><div class="search-box">
+    <span>⌕</span>
+    <input type="search" id="search" placeholder="Rechercher un utilisateur...">
+  </div></div>
+  <div class="profile" onclick="openProfile()">
+    <div class="profile-avatar" id="homeAvatar">?</div>
+    <div class="profile-info"><h3 id="homeName">Chargement...</h3><p>Mon profil ›</p></div>
+  </div>
+  <div class="section-title">Messages</div>
+  <div class="messages" id="messages"></div>
+  <button class="add-button" onclick="addMessage()">+ Ajouter</button>
 </main>
 
-<!-- PAGE PROFIL -->
 <main id="profilePage" class="hidden">
-
-    <header class="profile-header">
-        <div class="profile-heading">
-            <button class="back-button" onclick="closeProfile()">‹</button>
-            <h2>Mon profil</h2>
-        </div>
-        <input type="search" id="settingsSearch"
-            placeholder="⌕ Recherche">
-    </header>
-
-    <section class="profile-center">
-        <div class="big-avatar" id="bigAvatar">A</div>
-        <h2 id="profileName">Arnel</h2>
-        <button class="edit-button" onclick="editProfile()">
-            Modifier le profil
-        </button>
-    </section>
-
-    <section class="settings-section">
-        <div class="settings-title">Paramètres</div>
-
-        <div class="setting-item" onclick="openSetting('Confidentialité')">
-            <span class="setting-icon">🔒</span>
-            <span>Confidentialité</span>
-            <span class="setting-arrow">›</span>
-        </div>
-
-        <div class="setting-item" onclick="openSetting('Apparence')">
-            <span class="setting-icon">◐</span>
-            <span>Apparence</span>
-            <span class="setting-arrow">›</span>
-        </div>
-
-        <div class="setting-item" onclick="openSetting('Notifications')">
-            <span class="setting-icon">♧</span>
-            <span>Notifications</span>
-            <span class="setting-arrow">›</span>
-        </div>
-
-        <div class="setting-item" onclick="openSetting('Accessibilité')">
-            <span class="setting-icon">◎</span>
-            <span>Accessibilité</span>
-            <span class="setting-arrow">›</span>
-        </div>
-
-        <div class="setting-item" onclick="openSetting('Mises à jour')">
-            <span class="setting-icon">↻</span>
-            <span>Mises à jour</span>
-            <span class="setting-arrow">›</span>
-        </div>
-        <div class="setting-item" onclick="logout()">
-            <span class="setting-icon">🚪</span>
-            <span style="color:red">Se déconnecter</span>
-        </div>
-
-        <p id="noSetting" class="empty hidden">
-            Aucun paramètre trouvé.
-        </p>
-    </section>
-    <div class="edit-overlay" id="editOverlay">
-  <div class="edit-box">
-    <div class="edit-handle"></div>
-    <h3>Modifications</h3>
-    <img id="editPreview" src="https://i.pravatar.cc/150?img=12">
-    <button class="edit-photo-btn" onclick="document.getElementById('editFile').click()">Changer la photo</button>
-    <input type="file" id="editFile" accept="image/*" hidden>
-    <input type="text" id="editName" placeholder="Ton nom">
-    <div class="edit-actions">
-      <button class="edit-cancel" onclick="closeEdit()">Annuler</button>
-      <button class="edit-save" onclick="saveProfile()">Enregistrer</button>
+  <header class="profile-header">
+    <div class="profile-heading">
+      <button class="back-button" onclick="closeProfile()">‹</button>
+      <h2>Mon profil</h2>
+    </div>
+    <input type="search" id="settingsSearch" placeholder="⌕ Recherche">
+  </header>
+  <section class="profile-center">
+    <div class="big-avatar" id="bigAvatar">?</div>
+    <h2 id="profileName">Chargement...</h2>
+    <button class="edit-button" onclick="editProfile()">Modifier le profil</button>
+  </section>
+  <section class="settings-section">
+    <div class="settings-title">Paramètres</div>
+    <div class="setting-item" onclick="openSetting('Confidentialité')"><span class="setting-icon">🔒</span><span>Confidentialité</span><span class="setting-arrow">›</span></div>
+    <div class="setting-item" onclick="openSetting('Apparence')"><span class="setting-icon">◐</span><span>Apparence</span><span class="setting-arrow">›</span></div>
+    <div class="setting-item" onclick="openSetting('Notifications')"><span class="setting-icon">♧</span><span>Notifications</span><span class="setting-arrow">›</span></div>
+    <div class="setting-item" onclick="openSetting('Accessibilité')"><span class="setting-icon">◎</span><span>Accessibilité</span><span class="setting-arrow">›</span></div>
+    <div class="setting-item" onclick="openSetting('Mises à jour')"><span class="setting-icon">↻</span><span>Mises à jour</span><span class="setting-arrow">›</span></div>
+    <div class="setting-item" onclick="logout()"><span class="setting-icon">🚪</span><span style="color:red">Se déconnecter</span></div>
+    <p id="noSetting" class="empty hidden">Aucun paramètre trouvé.</p>
+  </section>
+  <div class="edit-overlay" id="editOverlay">
+    <div class="edit-box">
+      <div class="edit-handle"></div>
+      <h3>Modifications</h3>
+      <img id="editPreview" alt="">
+      <button class="edit-photo-btn" onclick="document.getElementById('editFile').click()">Changer la photo</button>
+      <input type="file" id="editFile" accept="image/*" hidden>
+      <input type="text" id="editName" placeholder="Ton nom">
+      <div class="edit-actions">
+        <button class="edit-cancel" onclick="closeEdit()">Annuler</button>
+        <button class="edit-save" onclick="saveProfile()">Enregistrer</button>
+      </div>
     </div>
   </div>
-</div>
 </main>
 
-<!-- PAGE MESSAGERIE -->
 <main id="chatPage" class="hidden">
-
-    <header class="chat-header">
-
-        <button class="chat-back" onclick="closeChat()">‹</button>
-
-        <div class="chat-avatar" id="chatAvatar">J</div>
-
-        <div class="chat-user">
-            <h3 id="chatName">Jean</h3>
-            <p>Conversation privée</p>
-        </div>
-
-        <div class="chat-actions">
-            <button onclick="startCall('vidéo')" title="Appel vidéo">▣</button>
-            <button onclick="startCall('vocal')" title="Appel vocal">☎</button>
-            <button onclick="toggleChatMenu()" title="Paramètres">⋮</button>
-        </div>
-
-        <div id="chatMenu" class="chat-menu hidden">
-            <button onclick="alert('Informations du contact')">Informations</button>
-            <button onclick="alert('Notifications de conversation')">Notifications</button>
-            <button onclick="alert('Option de blocage à venir')">Bloquer</button>
-        </div>
-
-    </header>
-
-    <!-- DESSINS DE FOND -->
-    <div class="chat-wallpaper">
-        <span>△</span><span>□</span><span>☆</span>
-        <span>✝</span><span>☀</span><span>♧</span>
-        <span>∞</span><span>◇</span><span>▱</span>
-        <span>✦</span><span>⬡</span><span>◉</span>
-        <span>📖</span><span>🚲</span><span>🇨🇩</span>
-        <span>🤝</span><span>♜</span><span>☯</span>
-        <span>△</span><span>✧</span><span>☀</span>
-        <span>👤</span><span>👥</span><span>⌁</span>
-        <span>∑</span><span>π</span><span>√</span>
-        <span>♧</span><span>✝</span><span>◇</span>
-        <span>📐</span><span>☆</span><span>∞</span>
+  <header class="chat-header">
+    <button class="chat-back" onclick="closeChat()">‹</button>
+    <div class="chat-avatar" id="chatAvatar">?</div>
+    <div class="chat-user"><h3 id="chatName">...</h3><p>Conversation privée</p></div>
+    <div class="chat-actions">
+      <button onclick="startCall('vidéo')">▣</button>
+      <button onclick="startCall('vocal')">☎</button>
+      <button onclick="toggleChatMenu()">⋮</button>
     </div>
-
-    <!-- MESSAGES -->
-    <div class="chat-messages" id="chatMessages">
-
-        <div class="date-label">AUJOURD'HUI</div>
-
-        <div class="bubble received">
-            Salut Arnel ! Comment vas-tu ?
-            <small>12:30</small>
-        </div>
-
-        <div class="bubble sent">
-            Je vais très bien, merci !
-            <small>12:31 ✓✓</small>
-        </div>
-
+    <div id="chatMenu" class="chat-menu hidden">
+      <button onclick="chatInfo()">Informations</button>
+      <button onclick="toggleMuteChat()">Notifications</button>
+      <button onclick="blockCurrent()">Bloquer</button>
     </div>
-
-    <!-- EMOJIS -->
-    <div id="emojiPanel" class="emoji-panel hidden">
-        <button onclick="insertEmoji('😀')">😀</button>
-        <button onclick="insertEmoji('😂')">😂</button>
-        <button onclick="insertEmoji('❤️')">❤️</button>
-        <button onclick="insertEmoji('😍')">😍</button>
-        <button onclick="insertEmoji('👍')">👍</button>
-        <button onclick="insertEmoji('🙏')">🙏</button>
-        <button onclick="insertEmoji('🔥')">🔥</button>
-        <button onclick="insertEmoji('🇨🇩')">🇨🇩</button>
-        <button onclick="insertEmoji('🤝')">🤝</button>
-    </div>
-
-    <!-- ZONE DE SAISIE -->
-    <div class="chat-composer">
-
-        <button class="tool-button" onclick="toggleEmoji()">☺</button>
-
-        <input
-            type="text"
-            id="messageInput"
-            placeholder="Écrire un message..."
-            autocomplete="off"
-        >
-
-        <input type="file" id="fileInput" hidden>
-
-        <button class="tool-button" onclick="chooseFile()">＋</button>
-
-        <button class="tool-button" onclick="sendLocation()">⌖</button>
-
-        <button class="tool-button" id="voiceButton"
-            onclick="recordVoice()">🎙</button>
-
-        <button class="send-button" onclick="sendMessage()">➤</button>
-
-    </div>
-
+  </header>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div id="emojiPanel" class="emoji-panel hidden">
+    <button onclick="insertEmoji('😀')">😀</button>
+    <button onclick="insertEmoji('😂')">😂</button>
+    <button onclick="insertEmoji('❤️')">❤️</button>
+    <button onclick="insertEmoji('😍')">😍</button>
+    <button onclick="insertEmoji('👍')">👍</button>
+    <button onclick="insertEmoji('🙏')">🙏</button>
+    <button onclick="insertEmoji('🔥')">🔥</button>
+    <button onclick="insertEmoji('🇨🇩')">🇨🇩</button>
+  </div>
+  <div class="chat-composer">
+    <button class="tool-button" onclick="toggleEmoji()">☺</button>
+    <input type="text" id="messageInput" placeholder="Écrire un message..." autocomplete="off">
+    <input type="file" id="fileInput" accept="image/*" hidden>
+    <button class="tool-button" onclick="chooseFile()">＋</button>
+    <button class="tool-button" onclick="sendLocation()">⌖</button>
+    <button class="tool-button" id="voiceButton" onclick="recordVoice()">🎙</button>
+    <button class="send-button" onclick="sendMessage()">➤</button>
+  </div>
 </main>
 
-<script type="module" src="script.js" defer></script>
-
-</body>
-<div id="loginScreen">
+<div id="loginScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
     <p class="login-sub">Bienvenue</p>
-
-    <input id="loginId" type="text" placeholder="Numéro de telephone">
-    <input id="loginPass" type="password" placeholder="Mot de passe">
-
-    <button class="login-btn" onclick="login()">Se connecter</button>
-
-    <a class="login-link" href="#" onclick="forgotPassword(); return false;">Mot de passe oublié ?</a>
-
-    <p class="login-register">
-      Vous n'avez pas de compte ?
-      <a href="#" id="goRegister">Inscription</a></p>
-
-    <select id="langSelect" onchange="changeLang(this.value)">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="ln">Lingala</option>
-    </select>
-  </div>
-</div>
-<div id="findScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Retrouver ton compte</p>
-    <p class="authText">Entre ton e-mail pour retrouver ton compte.</p>
-    <input id="findEmail" type="email" placeholder="E-mail">
-    <p id="findError" class="authError"></p>
-    <button id="btnFind" class="btnLogin">Rechercher</button>
-    <p class="bottomText"><a href="#" id="findCancel">Annuler</a></p>
-  </div>
-</div>
-<div id="confirmScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">C'est bien ton compte ?</p>
-    <div id="confirmAvatar" style="width:90px;height:90px;border-radius:50%;background:#0b57d0;color:#fff;font-size:40px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:20px auto">?</div>
-    <p id="confirmEmail" class="authText" style="text-align:center"></p>
-    <button id="btnConfirmYes" class="login-btn">Oui, c'est moi</button>
-    <p class="login-register"><a href="#" id="confirmNo">Ce n'est pas moi</a></p>
-  </div>
-</div>
-<div id="methodScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Réinitialiser ton mot de passe</p>
-    <p class="authText">Comment veux-tu recevoir le lien ?</p>
-    <label style="display:flex;gap:10px;align-items:center;background:#2c2c2e;padding:16px;border-radius:14px;margin:16px 0;color:#fff">
-      <input type="radio" name="resetMethod" checked>
-      <span>Envoyer un lien par e-mail<br><b id="methodEmail"></b></span>
-    </label>
-    <p id="methodError" class="authError"></p>
-    <button id="btnSendReset" class="login-btn" style="color:#000">Continuer</button>
-    <p class="login-register"><a href="#" id="methodBack">Retour</a></p>
-  </div>
-</div>
-<div id="sentScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Vérifie ton e-mail</p>
-    <p class="authText">On a envoyé un lien à<br><b id="sentEmail"></b><br><br>Clique sur le lien dans l'e-mail pour créer ton nouveau mot de passe. Pense à vérifier les spams.</p>
-    <button id="btnSentDone" class="login-btn">Retour à la connexion</button>
-    <p class="login-register"><a href="#" id="resendLink">Renvoyer l'e-mail</a></p>
-  </div>
-</div>
-<div id="newPassScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Créer un nouveau mot de passe</p>
-    <p class="authText">Pour <b id="newPassEmail"></b></p>
+    <input id="loginId" type="email" placeholder="Adresse Gmail">
     <div class="passWrap">
-      <input id="newPass" type="password" placeholder="Nouveau mot de passe">
-      <button type="button" class="eyeBtn" onclick="togglePass('newPass',this)">👁</button>
+      <input id="loginPass" type="password" placeholder="Mot de passe">
+      <button type="button" class="eyeBtn" onclick="togglePass('loginPass',this)">👁</button>
     </div>
-    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles. Ex : Noir@2026</small>
-    <p id="newPassError" class="authError"></p>
-    <button id="btnNewPass" class="login-btn">Enregistrer</button>
+    <p id="loginError" class="authError"></p>
+    <button class="login-btn" onclick="login()">Se connecter</button>
+    <a class="login-link" href="#" onclick="forgotPassword();return false;">Mot de passe oublié ?</a>
+    <p class="login-register">Vous n'avez pas de compte ? <a href="#" id="goRegister">Inscription</a></p>
   </div>
 </div>
-<div id="forgotModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#1c1c1e;color:#fff;border-radius:28px;padding:24px;width:100%;max-width:360px;font-family:sans-serif">
-    <h3 style="margin:0 0 8px;font-size:22px;color:#fff">Mot de passe oublié</h3>
-    <p style="margin:0 0 16px;color:#aaa;font-size:14px">Entre ton e-mail, on t'envoie un lien pour créer un nouveau mot de passe.</p>
-    <input id="forgotEmail" type="email" placeholder="E-mail" style="width:100%;box-sizing:border-box;padding:14px;background:#2c2c2e;color:#fff;border:1px solid #444;border-radius:12px;font-size:16px">
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">
-      <button onclick="closeForgot()" style="border:none;background:none;color:#4da3ff;font-weight:bold;padding:10px 14px;border-radius:20px">Annuler</button>
-      <button onclick="sendForgot()" style="border:none;background:#0b57d0;color:#fff;font-weight:bold;padding:10px 20px;border-radius:20px">Envoyer</button>
-    </div>
-  </div>
-</div>
+
 <div id="registerScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
@@ -329,7 +129,7 @@
       <label><input type="radio" name="gender" value="Homme"> Homme</label>
       <label><input type="radio" name="gender" value="Femme"> Femme</label>
     </div>
-    <input id="regContact" type="text" placeholder="Numéro de téléphone ou e-mail">
+    <input id="regContact" type="email" placeholder="Adresse Gmail">
     <div class="passWrap">
       <input id="regPass" type="password" placeholder="Mot de passe">
       <button type="button" class="eyeBtn" onclick="togglePass('regPass',this)">👁</button>
@@ -341,54 +141,6 @@
   </div>
 </div>
 
-<div id="codeScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Vérifie ton e-mail</p>
-    <p class="authText">On t'a envoyé un lien de confirmation à<br><b id="codeTo"></b></p>
-    <p style="font-size:40px;margin:20px 0">⏳</p>
-    <p class="authText">Ouvre ton Gmail et clique sur le lien.<br>Cette page passera à la suite toute seule.</p>
-  </div>
-</div>
-
-<div id="passwordScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Crée ton mot de passe</p>
-    <input id="newPassword" type="password" placeholder="Nouveau mot de passe">
-    <input id="confirmNewPassword" type="password" placeholder="Confirme le mot de passe">
-    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles</small>
-    <p id="passError" class="authError"></p>
-    <button id="btnSetPassword" class="btnLogin">Suivant</button>
-  </div>
-</div>
-<div id="phoneScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Ton numéro de téléphone</p>
-    <input id="phoneNumber" type="tel" placeholder="+243 8XX XXX XXX">
-    <div id="recaptcha"></div>
-    <button id="btnSendCode" class="btnLogin">Recevoir le code SMS</button>
-    <input id="smsCode" type="number" placeholder="Code à 6 chiffres" style="display:none">
-    <button id="btnVerifyCode" class="btnLogin" style="display:none">Vérifier le code</button>
-    <p id="phoneError" class="authError"></p>
-  </div>
-</div>
-<div id="termsScreen" class="authScreen" style="display:none">
-  <div class="login-box">
-    <h1 class="logo">Z NOIR</h1>
-    <p class="subtitle">Conditions d'utilisation</p>
-    <div style="max-height:220px;overflow-y:auto;text-align:left;font-size:14px;padding:10px;border:1px solid #333;border-radius:10px">
-      <p>Bienvenue sur Z NOIR. En utilisant l'application, tu acceptes de respecter les autres utilisateurs, de ne pas publier de contenu illégal, violent ou haineux, et de garder ton compte en sécurité. Z NOIR peut suspendre tout compte qui ne respecte pas ces règles.</p>
-    </div>
-    <label style="display:flex;gap:8px;align-items:center;margin:15px 0;text-align:left">
-      <input id="acceptTerms" type="checkbox">
-      <span>J'accepte les conditions d'utilisation</span>
-    </label>
-    <p id="termsError" class="authError"></p>
-    <button id="btnAcceptTerms" class="btnLogin">Suivant</button>
-  </div>
-</div>
 <div id="profileScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
@@ -401,6 +153,7 @@
     <button id="btnProfileNext" class="btnLogin">Suivant</button>
   </div>
 </div>
+
 <div id="termsScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
@@ -411,47 +164,91 @@
       Le harcèlement, les insultes, l'humiliation et la discrimination sont interdits.<br><br>
       Ne publie pas de contenus appartenant à quelqu'un d'autre sans autorisation.<br><br>
       Les faux comptes et les robots automatisés sont interdits.<br><br>
-      En cas de non-respect de ces conditions, ton contenu peut être retiré et ton compte peut être limité ou suspendu.
+      En cas de non-respect, ton contenu peut être retiré et ton compte peut être limité ou suspendu.
     </div>
     <label class="termsCheck"><input id="acceptTerms" type="checkbox"> J'ai lu et j'accepte les conditions</label>
     <p id="termsError" class="authError"></p>
     <button id="btnTermsNext" class="btnLogin">Suivant</button>
   </div>
 </div>
+
 <div id="policyScreen" class="authScreen" style="display:none">
   <div class="login-box">
     <h1 class="logo">Z NOIR</h1>
     <p class="subtitle">Politique d'utilisation et de confidentialité</p>
     <div class="termsBox">
-      <b>Politique d'utilisation et de confidentialité — Z Noir</b><br>
-      Dernière mise à jour : 2027<br><br>
-      Bienvenue sur Z Noir. Cette politique explique comment fonctionne l'application, ce que les utilisateurs peuvent y faire et comment nous protégeons leurs informations personnelles.<br><br>
-      <b>1. Objectif de Z Noir</b><br>
-      Z Noir est un espace social conçu pour permettre aux utilisateurs de discuter avec leurs amis, partager des photos et des vidéos, échanger sur des centres d'intérêt et découvrir de nouvelles personnes.<br><br>
-      <b>2. Création de compte et sécurité</b><br>
-      Informations de compte : pour utiliser Z Noir, tu dois choisir un nom, un mot de passe et une adresse e-mail ou un numéro de téléphone.<br>
-      Conseil de sécurité : choisis un mot de passe solide et ne partage jamais ton mot de passe.<br>
-      Évite de publier des informations sensibles ou privées sur des espaces publics de Z Noir.<br><br>
-      <b>3. Règles de la communauté</b><br>
-      Respect et bienveillance : le harcèlement, les insultes, l'humiliation ou la discrimination sont interdits.<br>
-      Contenus appropriés : il est interdit de publier des contenus violents, choquants, illégaux ou inappropriés.<br>
-      Ne publie pas de contenus appartenant à quelqu'un d'autre sans autorisation.<br>
-      Les faux comptes et les robots automatisés sont interdits.<br><br>
-      <b>4. Collecte et utilisation des données</b><br>
-      Les données que tu fournis : ton profil, tes publications, tes messages.<br>
-      Les données techniques : type d'appareil, rapports de bug, pour améliorer la stabilité et la sécurité.<br>
-      Nous ne vendons pas les données personnelles des utilisateurs à des tiers.<br><br>
-      <b>5. Modération, signalement et sanctions</b><br>
-      Si tu vois un contenu qui ne respecte pas ces règles, signale-le ou bloque l'utilisateur concerné.<br>
-      En cas de non-respect, nous pouvons retirer un contenu, limiter des fonctionnalités ou suspendre un compte.<br><br>
-      <b>6. Changements de cette politique</b><br>
-      Cette politique peut évoluer. En cas de changement important, les utilisateurs en seront informés dans l'application.<br><br>
-      <b>7. Contact</b><br>
-      arnelmuzi07@gmail.com
+      <b>Politique — Z Noir</b><br><br>
+      Z Noir permet de discuter avec tes amis et de découvrir de nouvelles personnes.<br><br>
+      Choisis un mot de passe solide et ne le partage jamais.<br><br>
+      Le harcèlement, la discrimination et les contenus illégaux sont interdits.<br><br>
+      Nous ne vendons pas les données personnelles des utilisateurs.<br><br>
+      Contact : arnelmuzi07@gmail.com
     </div>
     <label class="termsCheck"><input id="acceptPolicy" type="checkbox"> J'ai lu et j'accepte la politique</label>
     <p id="policyError" class="authError"></p>
-    <button id="btnPolicyNext" class="btnLogin">Suivant</button>
+    <button id="btnPolicyNext" class="btnLogin">Terminer</button>
   </div>
 </div>
+
+<div id="findScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Retrouver ton compte</p>
+    <p class="authText">Entre ton adresse Gmail pour retrouver ton compte.</p>
+    <input id="findEmail" type="email" placeholder="Adresse Gmail">
+    <p id="findError" class="authError"></p>
+    <button id="btnFind" class="btnLogin">Rechercher</button>
+    <p class="bottomText"><a href="#" id="findCancel">Annuler</a></p>
+  </div>
+</div>
+
+<div id="confirmScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">C'est bien ton compte ?</p>
+    <div id="confirmAvatar" style="width:90px;height:90px;border-radius:50%;background:#0b57d0;color:#fff;font-size:40px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:20px auto">?</div>
+    <p id="confirmEmail" class="authText" style="text-align:center"></p>
+    <button id="btnConfirmYes" class="login-btn">Oui, c'est moi</button>
+    <p class="login-register"><a href="#" id="confirmNo">Ce n'est pas moi</a></p>
+  </div>
+</div>
+
+<div id="methodScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Réinitialiser ton mot de passe</p>
+    <p class="authText">Envoyer un lien par e-mail à<br><b id="methodEmail"></b></p>
+    <p id="methodError" class="authError"></p>
+    <button id="btnSendReset" class="login-btn">Continuer</button>
+    <p class="login-register"><a href="#" id="methodBack">Retour</a></p>
+  </div>
+</div>
+
+<div id="sentScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Vérifie ton Gmail</p>
+    <p class="authText">On a envoyé un lien à<br><b id="sentEmail"></b><br><br>Pense à vérifier les spams.</p>
+    <button id="btnSentDone" class="login-btn">Retour à la connexion</button>
+    <p class="login-register"><a href="#" id="resendLink">Renvoyer l'e-mail</a></p>
+  </div>
+</div>
+
+<div id="newPassScreen" class="authScreen" style="display:none">
+  <div class="login-box">
+    <h1 class="logo">Z NOIR</h1>
+    <p class="subtitle">Créer un nouveau mot de passe</p>
+    <p class="authText">Pour <b id="newPassEmail"></b></p>
+    <div class="passWrap">
+      <input id="newPass" type="password" placeholder="Nouveau mot de passe">
+      <button type="button" class="eyeBtn" onclick="togglePass('newPass',this)">👁</button>
+    </div>
+    <small class="passHint">8 caractères minimum, lettres + chiffres + symboles.</small>
+    <p id="newPassError" class="authError"></p>
+    <button id="btnNewPass" class="login-btn">Enregistrer</button>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
 </html>
