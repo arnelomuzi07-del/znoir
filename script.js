@@ -133,6 +133,27 @@ window.logout = async () => {
   await signOut(auth);
   location.reload();
 };
+window.login = async () => {
+  const email = $("loginId").value.trim().toLowerCase();
+  const pass = $("loginPass").value;
+  if (!isGmail(email))
+    return $("loginError").textContent = "Entre une adresse Gmail valide.";
+  if (!pass)
+    return $("loginError").textContent = "Entre ton mot de passe.";
+  $("loginError").textContent = "Connexion...";
+  localStorage.removeItem("znoirLocked");
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    $("loginError").textContent = "";
+  } catch(e) {
+    $("loginError").textContent =
+      e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found"
+      ? "Gmail ou mot de passe incorrect."
+      : e.code === "auth/too-many-requests"
+      ? "Trop de tentatives. Attends quelques minutes."
+      : "Erreur : " + e.code;
+  }
+};
 
 // ---------- INSCRIPTION ----------
 $("goRegister").onclick = e => { e.preventDefault(); showAuth("registerScreen"); };
