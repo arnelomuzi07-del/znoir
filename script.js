@@ -69,30 +69,65 @@ async function loadMyProfile() {
   applyProfile();
 }
 
+function renderShortcut() {
+  document.getElementById("shortcutBox")?.remove();
+  const s = JSON.parse(localStorage.getItem("znoirShortcut") || "null");
+  if (!s) return;
+  const box = document.createElement("div");
+  box.id = "shortcutBox";
+  box.style.cssText = "display:flex;align-items:center;gap:12px;background:#1c1c24;border-radius:16px;padding:14px;margin:16px;cursor:pointer;color:#fff";
+  box.innerHTML = (s.photo
+    ? '<img src="' + s.photo + '" style="width:52px;height:52px;border-radius:50%;object-fit:cover">'
+    : '<div style="width:52px;height:52px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px">' + (s.name || "?").charAt(0).toUpperCase() + '</div>')
+    + '<div style="flex:1;text-align:left"><b></b><div style="color:#888;font-size:13px">Appuie pour te connecter</div></div>'
+    + '<button id="shortcutRemove" style="background:none;border:none;color:#888;font-size:20px">×</button>';
+  box.querySelector("b").textContent = s.name || "Mon compte";
+  box.onclick = async () => {
+    localStorage.removeItem("znoirLocked");
+    if (currentUser) { try { await loadMyProfile(); } catch(e) {} showHome(); listenIncomingCalls(); }
+  };
+  box.querySelector("#shortcutRemove").onclick = async (e) => {
+    e.stopPropagation();
+    if (!confirm("Supprimer le raccourci de ce compte ?")) return;
+    localStorage.removeItem("znoirShortcut");
+    localStorage.removeItem("znoirLocked");
+    box.remove();
+    await signOut(auth);
+  };
+  $("loginScreen").prepend(box);
+}
 // ---------- CONNEXION ----------
 onAuthStateChanged(auth, async user => {
   if (registering) return;
   if (user) {
     currentUser = user;
     try { await loadMyProfile(); } catch(e) { applyProfile(); }
+    if (localStorage.getItem("znoirLocked") === "1") { showAuth("loginScreen"); renderShortcut(); return; }
     showHome();
     listenIncomingCalls();
   } else {
     currentUser = null;
     showAuth("loginScreen");
+    renderShortcut();
   }
 });
-window.login = async () => {
-  const id = $("loginId").value.trim().toLowerCase(), pass = $("loginPass").value;
-  if (!isGmail(id)) { $("loginError").textContent = "Entre une adresse Gmail valide, ex : nom@gmail.com"; return; }
-  if (!pass) { $("loginError").textContent = "Entre ton mot de passe."; return; }
-  $("loginError").textContent = "Connexion...";
-  try { await signInWithEmailAndPassword(auth, id, pass); $("loginError").textContent = ""; }
-  catch(e) { $("loginError").textContent = "Gmail ou mot de passe incorrect."; }
-};
 window.logout = async () => {
+  const save = confirm("Voulez-vous enregistrer votre compte en raccourci ?\n\nOK = Oui, garder le raccourci\nAnnuler = Non, se déconnecter complètement");
   if (unsubscribeChats) unsubscribeChats();
   if (unsubscribeMessages) unsubscribeMessages();
+  if (save) {
+    localStorage.setItem("znoirShortcut", JSON.stringify({
+      uid: currentUser ? currentUser.uid : "",
+      name: myProfile.name || "Utilisateur",
+      photo: myProfile.photo || ""
+    }));
+    localStorage.setItem("znoirLocked", "1");
+    showAuth("loginScreen");
+    renderShortcut();
+    return;
+  }
+  localStorage.removeItem("znoirShortcut");
+  localStorage.removeItem("znoirLocked");
   ["znoir_user","znoir_name","profileName","profilePhoto","profileBio"].forEach(k => localStorage.removeItem(k));
   myProfile = { name: "Utilisateur", photo: "" };
   await signOut(auth);
