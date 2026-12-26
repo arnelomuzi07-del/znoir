@@ -1063,3 +1063,280 @@ row.innerHTML = '<div class="profile-avatar" style="border:3px solid #fff;box-sh
     el.style.background = has ? "linear-gradient(#000,#000) padding-box,conic-gradient(#000,#fff,#000,#fff,#000) border-box" : "";
   });
 });
+// ---------- ZVID ----------
+const storage = getStorage(app);
+let zvidMuted = true, zvidUnsubComments = null;
+
+const zvidBtn = document.createElement("button");
+zvidBtn.textContent = "▶ ZVID";
+zvidBtn.style.cssText = "margin-left:auto;padding:9px 16px;border:2px solid #fff;border-radius:24px;background:#000;color:#fff;font-weight:bold;cursor:pointer";
+zvidBtn.onclick = () => openZVid();
+document.querySelector("#homePage header").appendChild(zvidBtn);
+
+const zvidPage = document.createElement("div");
+zvidPage.style.cssText = "position:fixed;inset:0;background:#000;z-index:10001;display:none;font-family:sans-serif;color:#fff";
+zvidPage.innerHTML =
+  '<div style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;padding:14px;background:linear-gradient(#000a,transparent)">' +
+  '<button id="zvidBack" style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer">‹</button>' +
+  '<b style="font-size:20px;margin-left:8px">ZVID</b></div>' +
+  '<div id="zvidFeed" style="height:100%;overflow-y:auto;scroll-snap-type:y mandatory"></div>' +
+  '<button id="zvidPublishBtn" style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;padding:14px 30px;border:2px solid #fff;border-radius:28px;background:#000c;color:#fff;font-size:16px;font-weight:bold;cursor:pointer">＋ Publier</button>' +
+  '<div id="zvidComments" style="position:absolute;left:0;right:0;bottom:0;height:55%;background:#111;z-index:6;display:none;flex-direction:column;border-radius:18px 18px 0 0;padding:16px;box-sizing:border-box">' +
+  '<div style="display:flex;align-items:center"><b>Commentaires</b><button id="zvidCommentsClose" style="margin-left:auto;background:none;border:none;color:#fff;font-size:22px;cursor:pointer">✕</button></div>' +
+  '<div id="zvidCommentsList" style="flex:1;overflow-y:auto;margin:12px 0"></div>' +
+  '<div style="display:flex;gap:8px"><input id="zvidCommentInput" placeholder="Ajouter un commentaire..." style="flex:1;padding:12px;border-radius:24px;border:1px solid #444;background:#000;color:#fff;outline:none">' +
+  '<button id="zvidCommentSend" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">➤</button></div></div>';
+document.body.appendChild(zvidPage);
+
+const zvidPub = document.createElement("div");
+zvidPub.style.cssText = "position:fixed;inset:0;background:#0b0b0f;z-index:10002;display:none;flex-direction:column;padding:20px;box-sizing:border-box;font-family:sans-serif;color:#fff";
+zvidPub.innerHTML =
+  '<div style="display:flex;align-items:center;gap:14px"><button id="zvidPubBack" style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer">‹</button><h2 style="margin:0">Publier sur ZVID</h2></div>' +
+  '<button id="zvidChoose" style="margin-top:36px;padding:44px 20px;border:2px dashed #666;border-radius:18px;background:#1c1c24;color:#fff;font-size:18px;cursor:pointer">🎬 Choisir une vidéo</button>' +
+  '<input type="file" id="zvidFile" accept="video/*" hidden>' +
+  '<video id="zvidPreview" controls playsinline style="display:none;width:100%;max-height:300px;margin-top:20px;border-radius:14px;background:#000"></video>' +
+  '<textarea id="zvidDesc" placeholder="Description..." rows="3" style="margin-top:20px;padding:14px;border-radius:14px;border:1px solid #444;background:#1c1c24;color:#fff;font-size:16px;outline:none;resize:none"></textarea>' +
+  '<p id="zvidPubStatus" style="color:#aaa;min-height:20px"></p>' +
+  '<button id="zvidSend" style="margin-top:auto;padding:16px;border:none;border-radius:28px;background:#fff;color:#000;font-size:17px;font-weight:bold;cursor:pointer">PUBLIER</button>';
+document.body.appendChild(zvidPub);
+
+function openZVid() { zvidPage.style.display = "block"; }
+$("zvidBack").onclick = () => {
+  zvidPage.style.display = "none";
+  zvidPage.querySelectorAll("video").forEach(v => v.pause());
+};
+$("zvidPublishBtn").onclick = () => zvidPub.style.display = "flex";
+$("zvidPubBack").onclick = () => zvidPub.style.display = "none";
+$("zvidChoose").onclick = () => $("zvidFile").click();
+$("zvidFile").onchange = function() {
+  const f = this.files[0]; if (!f) return;
+  $("zvidPreview").src = URL.createObjectURL(f);
+  $("zvidPreview").style.display = "block";
+  $("zvidChoose").textContent = "🎬 " + f.name;
+};
+$("zvidSend").onclick = async () => {
+  const f = $("zvidFile").files[0];
+  if (!f) return $("zvidPubStatus").textContent = "Choisis d'abord une vidéo.";
+  if (f.size > 50 * 1024 * 1024) return $("zvidPubStatus").textContent = "Vidéo trop lourde, 50 Mo maximum.";
+  $("zvidSend").disabled = true;
+  $("zvidPubStatus").textContent = "Envoi en cours... ne ferme pas.";
+  try {
+    const path = "zvid/" + currentUser.uid + "" + Date.now() + "" + f.name.replace(/[^\w.]/g, "_");
+    const snap = await uploadBytes(ref(storage, path), f);
+    const url = await getDownloadURL(snap.ref);
+    await addDoc(collection(db, "zvid"), {
+      uid: currentUser.uid, name: myProfile.name || "Utilisateur",
+      photo: myProfile.photo || "", url,
+      desc: $("zvidDesc").value.trim(),
+      likes: {}, createdAt: Date.now()
+    });
+    $("zvidPubStatus").textContent = "";
+    $("zvidDesc").value = ""; $("zvidFile").value = "";
+    $("zvidPreview").style.display = "none";
+    $("zvidChoose").textContent = "🎬 Choisir une vidéo";
+    zvidPub.style.display = "none";
+    alert("Vidéo publiée sur ZVID 🎬");
+  } catch(e) {
+    $("zvidPubStatus").textContent = "Erreur : " + e.code;
+  }
+  $("zvidSend").disabled = false;
+};
+
+function zvidLikeCount(z) { return Object.values(z.likes || {}).filter(Boolean).length; }
+let zvidRenderedIds = "";
+onSnapshot(collection(db, "zvid"), snap => {
+  const list = [];
+  snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+  list.sort((a, b) => b.createdAt - a.createdAt);
+  const ids = list.map(z => z.id).join(",");
+  if (ids === zvidRenderedIds) {
+    list.forEach(z => {
+      const el = document.querySelector('[data-zvid-like="' + z.id + '"]');
+      if (el) el.textContent = (z.likes && currentUser && z.likes[currentUser.uid] ? "❤️" : "🤍") + " " + zvidLikeCount(z);
+    });
+    return;
+  }
+  zvidRenderedIds = ids;
+  const feed = $("zvidFeed");
+  feed.innerHTML = list.length ? "" :
+    '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#888;text-align:center;padding:30px">Aucune vidéo pour le moment.<br>Appuie sur ＋ Publier, sois le premier 🎬</div>';
+  list.forEach(z => {
+    const item = document.createElement("div");
+    item.style.cssText = "position:relative;height:100%;scroll-snap-align:start;background:#000";
+    item.innerHTML =
+      '<video loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain"></video>' +
+      '<div style="position:absolute;right:12px;bottom:110px;display:flex;flex-direction:column;align-items:center;gap:20px;z-index:4">' +
+      '<div class="zv-avatar" style="width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:#333;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden"></div>' +
+      '<button class="zv-like" style="background:none;border:none;color:#fff;font-size:17px;cursor:pointer;text-shadow:0 1px 4px #000"></button>' +
+      '<button class="zv-comment" style="background:none;border:none;color:#fff;font-size:26px;cursor:pointer;text-shadow:0 1px 4px #000">💬</button>' +
+      '<button class="zv-sound" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;text-shadow:0 1px 4px #000">🔇</button></div>' +
+      '<div style="position:absolute;left:14px;right:80px;bottom:86px;z-index:4;text-shadow:0 1px 4px #000">' +
+      '<b class="zv-name" style="font-size:17px"></b><div class="zv-desc" style="margin-top:5px"></div></div>';
+    const video = item.querySelector("video");
+    video.src = z.url; video.muted = zvidMuted;
+    video.onclick = () => video.paused ? video.play() : video.pause();
+    const av = item.querySelector(".zv-avatar");
+    if (z.photo) { av.style.backgroundImage = "url(" + z.photo + ")"; av.style.backgroundSize = "cover"; }
+    else av.textContent = (z.name || "?").charAt(0).toUpperCase();
+    item.querySelector(".zv-name").textContent = "@" + (z.name || "Utilisateur");
+    item.querySelector(".zv-desc").textContent = z.desc || "";
+    const likeBtn = item.querySelector(".zv-like");
+    likeBtn.dataset.zvidLike = z.id;
+    likeBtn.textContent = (z.likes && currentUser && z.likes[currentUser.uid] ? "❤️" : "🤍") + " " + zvidLikeCount(z);
+    likeBtn.onclick = () => {
+      const u = {};
+      u["likes." + currentUser.uid] = !(z.likes && z.likes[currentUser.uid]);
+      z.likes = z.likes || {}; z.likes[currentUser.uid] = u["likes." + currentUser.uid];
+      updateDoc(doc(db, "zvid", z.id), u).catch(() => {});
+    };
+    item.querySelector(".zv-comment").onclick = () => openZVidComments(z.id);
+    const soundBtn = item.querySelector(".zv-sound");
+    soundBtn.textContent = zvidMuted ? "🔇" : "🔊";
+    soundBtn.onclick = () => {
+      zvidMuted = !zvidMuted;
+      zvidPage.querySelectorAll("video").forEach(v => v.muted = zvidMuted);
+      zvidPage.querySelectorAll(".zv-sound").forEach(b => b.textContent = zvidMuted ? "🔇" : "🔊");
+    };
+    feed.appendChild(item);
+    new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting && zvidPage.style.display !== "none") video.play().catch(() => {});
+        else video.pause();
+      });
+    }, { root: feed, threshold: 0.6 }).observe(item);
+  });
+});
+
+let zvidCommentId = null;
+function openZVidComments(id) {
+  zvidCommentId = id;
+  $("zvidComments").style.display = "flex";
+  if (zvidUnsubComments) zvidUnsubComments();
+  zvidUnsubComments = onSnapshot(collection(db, "zvid", id, "comments"), snap => {
+    const list = [];
+    snap.forEach(d => list.push(d.data()));
+    list.sort((a, b) => a.createdAt - b.createdAt);
+    const box = $("zvidCommentsList");
+    box.innerHTML = list.length ? "" : '<p style="color:#888">Aucun commentaire. Sois le premier.</p>';
+    list.forEach(c => {
+      const div = document.createElement("div");
+      div.style.cssText = "margin-bottom:12px";
+      div.innerHTML = '<b></b> <span style="color:#ddd"></span>';
+      div.querySelector("b").textContent = c.name || "Utilisateur";
+      div.querySelector("span").textContent = c.text || "";
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+}
+$("zvidCommentsClose").onclick = () => $("zvidComments").style.display = "none";
+$("zvidCommentSend").onclick = async () => {
+  const text = $("zvidCommentInput").value.trim();
+  if (!text || !zvidCommentId) return;
+  $("zvidCommentInput").value = "";
+  await addDoc(collection(db, "zvid", zvidCommentId, "comments"), {
+    uid: currentUser.uid, name: myProfile.name || "Utilisateur",
+    text, createdAt: Date.now()
+  }).catch(e => alert("Erreur : " + e.code));
+};
+// ---------- BOUTON RETOUR TÉLÉPHONE ----------
+let navStack = [];
+history.replaceState({ znoir: 0 }, "");
+function navOpen(id, closeFn) {
+  if (navStack.length && navStack[navStack.length - 1].id === id) return;
+  navStack.push({ id, closeFn });
+  history.pushState({ znoir: navStack.length }, "");
+}
+window.addEventListener("popstate", () => {
+  const top = navStack.pop();
+  if (top) top.closeFn();
+});
+function navManualClose(id, fallback) {
+  if (navStack.length && navStack[navStack.length - 1].id === id) history.back();
+  else fallback();
+}
+document.addEventListener("click", e => {
+  const map = {
+    zvidBack: "zvid",
+    settingsBack: "settings",
+    addBack: "add",
+    zvidPubBack: "zvidPub",
+    zvidCommentsClose: "zvidComments"
+  };
+  const id = map[e.target.id];
+  if (id && navStack.length && navStack[navStack.length - 1].id === id)
+    history.back();
+}, true);
+
+const _openProfile = window.openProfile, _closeProfile = window.closeProfile;
+window.openProfile = () => { _openProfile(); navOpen("profile", _closeProfile); };
+window.closeProfile = () => navManualClose("profile", _closeProfile);
+
+const _openChat = openChat, _closeChat = window.closeChat;
+openChat = (name, id, photo) => {
+  const wasHidden = chatPage.classList.contains("hidden");
+  _openChat(name, id, photo);
+  if (wasHidden) navOpen("chat", _closeChat);
+};
+window.openChat = openChat;
+window.closeChat = () => navManualClose("chat", _closeChat);
+
+const _openZFlash = window.openZFlash, _closeZFlash = window.closeZFlash;
+window.openZFlash = () => { _openZFlash(); navOpen("zflash", _closeZFlash); };
+window.closeZFlash = () => navManualClose("zflash", _closeZFlash);
+
+const _openZFlashViewer = window.openZFlashViewer, _closeZFlashViewer = window.closeZFlashViewer;
+window.openZFlashViewer = uid => {
+  const ok = _openZFlashViewer(uid);
+  if (ok) navOpen("zflashViewer", _closeZFlashViewer);
+  return ok;
+};
+window.closeZFlashViewer = () => navManualClose("zflashViewer", _closeZFlashViewer);
+
+const _openZVid = openZVid;
+openZVid = () => {
+  const wasHidden = zvidPage.style.display === "none";
+  _openZVid();
+  if (wasHidden) navOpen("zvid", () => $("zvidBack").click());
+};
+
+const _openSetting = window.openSetting;
+window.openSetting = name => {
+  _openSetting(name);
+  navOpen("settings", () => settingsPage.style.display = "none");
+};
+
+const _addMessage = window.addMessage;
+window.addMessage = () => {
+  _addMessage();
+  navOpen("add", () => document.getElementById("addPage")?.remove());
+};
+
+$("zvidPublishBtn").addEventListener("click", () => {
+  navOpen("zvidPub", () => zvidPub.style.display = "none");
+});
+
+const _openZVidComments = openZVidComments;
+openZVidComments = id => {
+  _openZVidComments(id);
+  navOpen("zvidComments", () => $("zvidComments").style.display = "none");
+};
+// ---------- DATE DE NAISSANCE MANUELLE ----------
+$("regBirth").addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+  if (v.length > 4) v = v.slice(0,2) + "/" + v.slice(2,4) + "/" + v.slice(4);
+  else if (v.length > 2) v = v.slice(0,2) + "/" + v.slice(2);
+  e.target.value = v;
+});
+const _btnCreate = $("btnCreate").onclick;
+$("btnCreate").onclick = () => {
+  const v = $("regBirth").value;
+  if (v) {
+    const bp = v.split("/").map(Number);
+    const bd = new Date(bp[2], bp[1] - 1, bp[0]);
+    if (v.length !== 10 || bp.length !== 3 || bd.getDate() !== bp[0] ||
+        bd.getMonth() !== bp[1] - 1 || bp[2] < 1900 || bd > new Date())
+      return $("regError").textContent = "Date invalide, ex : 15/08/2005";
+  }
+  _btnCreate();
+};
