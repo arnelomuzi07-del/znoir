@@ -34,9 +34,24 @@
   </div>
   <div class="section-title">Messages</div>
   <div class="messages" id="messages"></div>
+  <button onclick="openZvid()" style="position:fixed;left:16px;bottom:16px;z-index:999;background:#7c3aed;color:white;border:none;border-radius:30px;padding:14px 22px;font-size:16px;font-weight:bold">▶ ZVID</button>
   <button class="add-button" onclick="addMessage()">+ Ajouter</button>
 </main>
-
+<main id="zvidPage" class="hidden" style="position:fixed;inset:0;background:black;color:white;z-index:1000">
+  <header style="display:flex;align-items:center;gap:12px;padding:14px">
+    <button onclick="closeZvid()" style="background:none;border:none;color:white;font-size:24px">←</button>
+    <h2 style="margin:0">ZVID</h2>
+  </header>
+  <video id="zvidVideo" controls playsinline style="width:100%;height:65vh;background:#111;object-fit:cover"></video>
+  <div style="position:absolute;right:14px;bottom:130px;display:flex;flex-direction:column;gap:18px;font-size:28px;text-align:center">
+    <span>👤</span><span>❤️</span><span>💬</span>
+  </div>
+  <div style="padding:14px">
+    <b id="zvidUser">@Arnel</b>
+    <p id="zvidDesc">Ma vidéo</p>
+    <button onclick="openPublish()" style="width:100%;background:#7c3aed;color:white;border:none;border-radius:30px;padding:16px;font-size:18px;font-weight:bold">＋ Publier</button>
+  </div>
+</main>
 <main id="profilePage" class="hidden">
   <header class="profile-header">
     <div class="profile-heading">
