@@ -3,13 +3,12 @@ import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, set
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA7I2DfGWUhkZ3vDz-khim8VStaXhGHFV0",
-  authDomain: "znoir-da080.firebaseapp.com",
-  projectId: "znoir-da080",
-  storageBucket: "znoir-da080.firebasestorage.app",
-  messagingSenderId: "964747144919",
-  appId: "1:964747144919:web:b10169c1c304e6278d8a92",
-  measurementId: "G-C91CR398CD"
+  apiKey: "AIzaSyAHCCMBRVmjTVn1rQzVVPxyiG7pAAj9Ia8",
+  authDomain: "znoir-app.firebaseapp.com",
+  projectId: "znoir-app",
+  storageBucket: "znoir-app.firebasestorage.app",
+  messagingSenderId: "424206176134",
+  appId: "1:424206176134:web:331fd73127e82ce3b2e607"
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
