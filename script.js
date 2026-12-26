@@ -320,29 +320,50 @@ searchEl.addEventListener("input", () => {
 });
 
 // ---------- AJOUTER UN AMI ----------
-window.addMessage = async () => {
-  const name = prompt("Nom de la personne ?");
-  if (!name || !name.trim()) return;
-  const clean = name.trim().toLowerCase();
-  const q = query(collection(db, "users"),
-    where("nameLower", ">=", clean),
-    where("nameLower", "<=", clean + "\uf8ff"));
-  const snap = await getDocs(q);
-  const found = [];
-  snap.forEach(d => { if (d.id !== currentUser.uid && !isBlocked(d.id)) found.push({ id: d.id, ...d.data() }); });
-  if (!found.length) { alert("Aucun utilisateur trouvé avec ce nom."); return; }
-  messagesEl.innerHTML = "";
-  found.forEach(u => {
-    const div = document.createElement("div");
-    div.className = "message";
-    div.innerHTML = (u.photo
-      ? '<img src="' + u.photo + '">'
-      : '<div class="profile-avatar">' + (u.name||"?").charAt(0).toUpperCase() + '</div>')
-      + '<div><b></b><p>Appuie pour discuter</p></div>';
-    div.querySelector("b").textContent = u.name || "Utilisateur";
-    div.onclick = () => openChat(u.name || "Utilisateur", u.id, u.photo || "");
-    messagesEl.appendChild(div);
-  });
+window.addMessage = () => {
+  document.getElementById("addPage")?.remove();
+  const page = document.createElement("div");
+  page.id = "addPage";
+  page.style.cssText = "position:fixed;inset:0;background:#0b0b0f;color:#fff;z-index:9999;padding:20px;overflow-y:auto;font-family:sans-serif";
+  page.innerHTML = `
+    <div style="display:flex;align-items:center;gap:15px;margin-bottom:20px">
+      <button id="addBack" style="background:none;border:none;color:#fff;font-size:24px">←</button>
+      <h2 style="margin:0">Ajoute</h2>
+    </div>
+    <input id="addSearch" placeholder="Rechercher un utilisateur..." style="width:100%;box-sizing:border-box;padding:14px;border-radius:25px;border:none;background:#1c1c24;color:#fff;font-size:16px;outline:none">
+    <div id="addResults" style="margin-top:20px"></div>`;
+  document.body.appendChild(page);
+  page.querySelector("#addBack").onclick = () => page.remove();
+  const input = page.querySelector("#addSearch");
+  const results = page.querySelector("#addResults");
+  input.focus();
+  let timer;
+  input.oninput = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const clean = input.value.trim().toLowerCase();
+      results.innerHTML = "";
+      if (!clean) return;
+      const q = query(collection(db, "users"),
+        where("nameLower", ">=", clean),
+        where("nameLower", "<=", clean + "\uf8ff"));
+      const snap = await getDocs(q);
+      const found = [];
+      snap.forEach(d => { if (d.id !== currentUser.uid && !isBlocked(d.id)) found.push({ id: d.id, ...d.data() }); });
+      if (!found.length) { results.innerHTML = "<p style='color:#888'>Aucun utilisateur trouvé.</p>"; return; }
+      found.forEach(u => {
+        const div = document.createElement("div");
+        div.className = "message";
+        div.innerHTML = (u.photo
+          ? '<img src="' + u.photo + '">'
+          : '<div class="profile-avatar">' + (u.name || "?").charAt(0).toUpperCase() + '</div>')
+          + '<div><b></b><p>Appuie pour discuter</p></div>';
+        div.querySelector("b").textContent = u.name || "Utilisateur";
+        div.onclick = () => { page.remove(); openChat(u.name || "Utilisateur", u.id, u.photo || ""); };
+        results.appendChild(div);
+      });
+    }, 300);
+  };
 };
 
 // ---------- CHAT ----------
