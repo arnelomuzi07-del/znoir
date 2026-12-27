@@ -1340,3 +1340,7 @@ $("btnCreate").onclick = () => {
   }
   _btnCreate();
 };
+function openZvid(){ document.getElementById("zvidPage").style.display="block"; }
+function closeZvid(){ document.getElementById("zvidPage").style.display="none"; document.getElementById("zvidVideo").pause(); }
+function openPublish(){ document.getElementById("publishPage").style.display="block"; }
+function closePublish(){ document.getElementById("publishPage").style.display="none"; }
