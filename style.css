@@ -183,3 +183,7 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 .chat-composer button:hover,.chat-header button:hover{transform:scale(1.18)}
 .message{animation:msgIn .3s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#voiceButton:active{animation:pulse .8s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.chat-item,.conversation-item,.contact-item{transition:background .2s,transform .2s;border-radius:14px}
+.chat-item:hover,.conversation-item:hover,.contact-item:hover{background:#2a3942!important;transform:translateX(4px)}
