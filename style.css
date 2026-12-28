@@ -201,3 +201,6 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 .voice-bars span:nth-child(5n){animation-delay:.45s!important}
 @keyframes wave{from{height:6px}to{height:30px}}
 .voice-player audio{display:none}
+.chat-composer{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:4px!important;padding:8px!important;height:auto!important;min-height:60px!important}
+.chat-composer #messageInput{flex:1!important;min-width:0!important;height:44px!important;margin:0!important}
+.chat-composer .tool-button,.chat-composer .send-button{flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;margin:0!important}
