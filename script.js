@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, setDoc, getDoc, updateDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-messaging.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAHCCMBRVmjTVn1rQzVVPxyiG7pAAj9Ia8",
@@ -106,6 +107,7 @@ onAuthStateChanged(auth, async user => {
     if (localStorage.getItem("znoirLocked") === "1") { showAuth("loginScreen"); renderShortcut(); return; }
     showHome();
     listenIncomingCalls();
+    activerNotifications();
   } else {
     currentUser = null;
     showAuth("loginScreen");
@@ -485,13 +487,12 @@ function addBubble(m, type) {
     img.style.cssText = "max-width:200px;border-radius:10px;display:block";
     bubble.appendChild(img);
   }
-  if (m.audio) {
-    const audio = document.createElement("audio");
-    audio.controls = true;
-    audio.src = m.audio;
-    audio.style.maxWidth = "220px";
-    bubble.appendChild(audio);
-  }
+if (m.audio) {
+  const wrap = document.createElement("div");
+  wrap.className = "voice-player";
+  wrap.innerHTML = '<button class="voice-play">▶</button><div class="voice-bars">' + '<span></span>'.repeat(24) + '</div><audio src="' + m.audio + '"></audio>';  bubble.appendChild(wrap);
+  bubble.appendChild(wrap);
+}
   if (m.text) bubble.appendChild(document.createTextNode(m.text));
   const time = document.createElement("small");
   time.textContent = new Date(m.ts || Date.now()).toLocaleTimeString("fr-FR",
@@ -1338,3 +1339,18 @@ $("btnCreate").onclick = () => {
   }
   _btnCreate();
 };
+async function activerNotifications() {
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") return;
+    const messaging = getMessaging(app);
+    const token = await getToken(messaging, { vapidKey: "BJLSXAQ8odeRTsMUfn0eg2DdoTzqP3eqNTGDiDso2pDF72azR_wZvDr2KPcLtyrsM-Q2TJkSKb_IIVtRGyfSads" });
+    if (token && currentUser) {
+      await setDoc(doc(db, "users", currentUser.uid), { fcmToken: token }, { merge: true });
+      console.log("Token notifications OK");
+    }
+    onMessage(messaging, function(payload) {
+      new Notification(payload.notification.title, { body: payload.notification.body, icon: "icon-512.png" });
+    });
+  } catch (e) { console.log("Notifications:", e); }
+}

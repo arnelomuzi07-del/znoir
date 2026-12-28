@@ -187,3 +187,17 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 .chat-item,.conversation-item,.contact-item{transition:background .2s,transform .2s;border-radius:14px}
 .chat-item:hover,.conversation-item:hover,.contact-item:hover{background:#2a3942!important;transform:translateX(4px)}
+.message audio{width:260px;height:38px;filter:invert(.92);border-radius:20px}
+.bubble:has(audio){background:transparent!important;box-shadow:none!important;padding:2px!important}
+.bubble audio{width:260px;height:40px;filter:invert(.92);border-radius:20px}
+.bubble{animation:msgIn .3s ease}
+.voice-player{display:flex;align-items:center;gap:10px;background:#111b21;border-radius:24px;padding:8px 14px;width:260px}
+.voice-play{width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#000;font-size:15px;cursor:pointer;flex-shrink:0}
+.voice-bars{display:flex;align-items:center;gap:3px;flex:1;height:34px}
+.voice-bars span{width:3px;border-radius:3px;background:#8696a0;height:8px}
+.voice-player.playing .voice-bars span{background:#fff;animation:wave .7s ease-in-out infinite alternate}
+.voice-bars span:nth-child(3n){animation-delay:.15s!important}
+.voice-bars span:nth-child(4n){animation-delay:.3s!important}
+.voice-bars span:nth-child(5n){animation-delay:.45s!important}
+@keyframes wave{from{height:6px}to{height:30px}}
+.voice-player audio{display:none}
