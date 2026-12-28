@@ -176,3 +176,10 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 #voiceButton{background:#fff!important;color:#000!important}
 .chat-composer{width:calc(100% - 84px)!important;position:relative}
 #voiceButton{position:absolute!important;right:-70px!important;bottom:4px;width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;color:#000!important}
+.chat-header,.chat-composer{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+#voiceButton{box-shadow:0 4px 16px rgba(0,0,0,.45);transition:transform .2s}
+#voiceButton:hover{transform:scale(1.12)}
+.chat-composer button,.chat-header button{transition:transform .2s}
+.chat-composer button:hover,.chat-header button:hover{transform:scale(1.18)}
+.message{animation:msgIn .3s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
