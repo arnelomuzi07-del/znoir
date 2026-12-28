@@ -1354,3 +1354,59 @@ async function activerNotifications() {
     });
   } catch (e) { console.log("Notifications:", e); }
 }
+const vb = $("voiceButton");
+if (vb) {
+  vb.removeAttribute("onclick");
+  vb.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+    if (!mediaRecorder || mediaRecorder.state !== "recording") recordVoice();
+  });
+  vb.addEventListener("pointerup", function(e) {
+    e.preventDefault();
+    if (mediaRecorder && mediaRecorder.state === "recording") recordVoice();
+  });
+  vb.addEventListener("pointercancel", function() {
+    if (mediaRecorder && mediaRecorder.state === "recording") recordVoice();
+  });
+  vb.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+}
+let selectedBubble = null;
+let pressTimer = null;
+
+function closeMsgOptions(){
+  document.querySelector('.msgOptions')?.remove();
+  selectedBubble?.classList.remove('selected');
+  selectedBubble = null;
+}
+
+function openMsgOptions(bubble){
+  closeMsgOptions();
+  selectedBubble = bubble;
+  bubble.classList.add('selected');
+
+  const box = document.createElement('div');
+  box.className = 'msgOptions';
+  box.innerHTML = `
+    <button id="optReply">↩</button>
+    <button id="optForward">↪</button>
+    <button id="optCopy">📋</button>
+    <button id="optDelete">🗑</button>
+  `;
+  document.body.appendChild(box);
+
+  document.getElementById('optCopy').onclick = () => {
+    navigator.clipboard.writeText(bubble.innerText);
+    closeMsgOptions();
+  };
+}
+
+chatMessages.addEventListener('pointerdown', e => {
+  const bubble = e.target.closest('.bubble');
+  if(!bubble) return;
+  pressTimer = setTimeout(() => openMsgOptions(bubble), 500);
+});
+chatMessages.addEventListener('pointerup', () => clearTimeout(pressTimer));
+chatMessages.addEventListener('pointercancel', () => clearTimeout(pressTimer));
+document.addEventListener('click', e => {
+  if(!e.target.closest('.msgOptions') && !e.target.closest('.bubble')) closeMsgOptions();
+});
