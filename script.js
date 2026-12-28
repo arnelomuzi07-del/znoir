@@ -343,7 +343,7 @@ function loadUsers() {
     const chats = [];
     snap.forEach(d => chats.push(d.data()));
     const visible = chats.filter(c => {
-      const other = c.participants.find(id => id !== currentUser.uid);
+    const other = c.participants.find(id => id !== currentUser.uid);
       return !isBlocked(other);
     });
     if (!visible.length) {
@@ -351,10 +351,14 @@ function loadUsers() {
       return;
     }
     visible.sort((a,b) => (b.updatedAtMs||0) - (a.updatedAtMs||0));
-    visible.forEach(data => {
+    const seen = new Set();
+    const deduped = visible.filter(d => { const o = d.participants.find(id => id !== currentUser.uid); if (seen.has(o)) return false; seen.add(o); return true; });
+    deduped.forEach(async data => {
       const otherId = data.participants.find(id => id !== currentUser.uid);
-      const name = (data.names && data.names[otherId]) || "Utilisateur";
-      const photo = (data.photos && data.photos[otherId]) || "";
+      let name = (data.names && data.names[otherId]) || "Utilisateur";
+      
+      let photo = (data.photos && data.photos[otherId]) || "";
+      try { const s = await getDoc(doc(db, "users", otherId)); console.log("PROFILE", otherId,s.exists(), s.data()); if (s.exists()) { name = s.data().name || name; photo = s.data().photo || photo; } } catch(e) {console.log("ERREUR PROFIL", otherId, e)};
       const div = document.createElement("div");
       div.className = "message";
       div.innerHTML = (photo
@@ -846,7 +850,7 @@ function applyAppearance() {
   const theme = localStorage.getItem("theme") || "sombre";
   document.body.style.filter = theme === "clair" ? "invert(1) hue-rotate(180deg)" : "";
   const bg = localStorage.getItem("chatBgColor");
-  if (bg) $("chatMessages").style.background = bg;
+  if (bg) $("chatMessages").style.backgroundColor = bg;
   const size = localStorage.getItem("fontSize") || "Moyen";
   document.body.style.fontSize = size === "Petit" ? "14px" : size === "Grand" ? "19px" : "16px";
 }
@@ -1008,15 +1012,12 @@ function setupZFlashBar(z) {
       const zz = zflashCurrent; if (!zz || zz.uid === currentUser.uid) return;
       $("zflashLike").textContent = "❤️";
       if (zz.id) { const u = {}; u["likes." + currentUser.uid] = true; updateDoc(doc(db, "zflash", zz.id), u).catch(() => {}); }
-      currentFriendId = zz.uid; currentFriend = zz.name;
-      sendToFirestore({ text: "❤️ a aimé ton Z Flash" }, "❤️ Z Flash");
+      currentFriendId = zz.uid; currentFriend = zz.name; currentFriendPhoto = zz.photo || "";      sendToFirestore({ text: "❤️ a aimé ton Z Flash" }, "❤️ Z Flash");
     };
     $("zflashSend").onclick = () => {
       const zz = zflashCurrent; const t = $("zflashReply").value.trim(); if (!zz || !t) return;
       $("zflashReply").value = "";
-      currentFriendId = zz.uid; currentFriend = zz.name;
-      sendToFirestore({ text: "↩️ Z Flash : " + t }, t);
-      alert("Réponse envoyée ✅");
+      currentFriendId = zz.uid; currentFriend = zz.name; currentFriendPhoto = zz.photo || "";      alert("Réponse envoyée ✅");
     };
   }
   bar.style.display = (z.uid === currentUser.uid) ? "none" : "flex";
