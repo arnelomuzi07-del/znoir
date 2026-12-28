@@ -1,6 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, setDoc, getDoc, updateDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAHCCMBRVmjTVn1rQzVVPxyiG7pAAj9Ia8",
@@ -364,7 +365,9 @@ function loadUsers() {
       div.querySelector("p").textContent = data.lastMessage || "";
       div.onclick = () => openChat(name, otherId, photo);
       messagesEl.appendChild(div);
-    });
+      div.firstElementChild.setAttribute("data-zflash-uid", otherId);
+if (typeof zflashMap !== "undefined" && zflashMap[otherId]) { div.firstElementChild.style.border = "3px solid transparent"; div.firstElementChild.style.background = "linear-gradient(#000,#000) padding-box, linear-gradient(45deg,#ffffff,#000000,#ffffff) border-box"; }    });
+ div.firstElementChild.onclick = (e) => { if (typeof zflashMap !== "undefined" && zflashMap[otherId]) { e.stopPropagation(); openZFlashViewer(otherId); } };
   });
 }
 searchEl.addEventListener("input", () => {
@@ -1066,13 +1069,6 @@ row.innerHTML = '<div class="profile-avatar" style="border:3px solid #fff;box-sh
 // ---------- ZVID ----------
 const storage = getStorage(app);
 let zvidMuted = true, zvidUnsubComments = null;
-
-const zvidBtn = document.createElement("button");
-zvidBtn.textContent = "▶ ZVID";
-zvidBtn.style.cssText = "margin-left:auto;padding:9px 16px;border:2px solid #fff;border-radius:24px;background:#000;color:#fff;font-weight:bold;cursor:pointer";
-zvidBtn.onclick = () => openZVid();
-document.querySelector("#homePage header").appendChild(zvidBtn);
-
 const zvidPage = document.createElement("div");
 zvidPage.style.cssText = "position:fixed;inset:0;background:#000;z-index:10001;display:none;font-family:sans-serif;color:#fff";
 zvidPage.innerHTML =
@@ -1101,6 +1097,7 @@ zvidPub.innerHTML =
 document.body.appendChild(zvidPub);
 
 function openZVid() { zvidPage.style.display = "block"; }
+window.openZVid = openZVid;
 $("zvidBack").onclick = () => {
   zvidPage.style.display = "none";
   zvidPage.querySelectorAll("video").forEach(v => v.pause());
@@ -1340,7 +1337,3 @@ $("btnCreate").onclick = () => {
   }
   _btnCreate();
 };
-function openZvid(){ document.getElementById("zvidPage").style.display="block"; }
-function closeZvid(){ document.getElementById("zvidPage").style.display="none"; document.getElementById("zvidVideo").pause(); }
-function openPublish(){ document.getElementById("publishPage").style.display="block"; }
-function closePublish(){ document.getElementById("publishPage").style.display="none"; }
