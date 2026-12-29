@@ -277,3 +277,20 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 @keyframes heartbeat{
   to{stroke-dashoffset:-120}
 }
+/* ===== CONNEXION / INSCRIPTION ===== */
+.authScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#1c1c1c,#080808 65%);z-index:1000}
+.login-box{width:100%;max-width:380px;background:#111;border:1px solid #262626;border-radius:24px;padding:38px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.login-box .logo{font-size:32px;font-weight:900;letter-spacing:4px;margin-bottom:8px}
+.login-sub{color:#999;font-size:14px;margin-bottom:28px}
+.login-box input{width:100%;background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:15px 16px;color:#fff;font-size:15px;outline:none;margin-bottom:14px}
+.login-box input:focus{border-color:#fff}
+.login-box input::placeholder{color:#777}
+.passWrap{position:relative}
+.passWrap input{padding-right:50px}
+.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-65%);background:none;border:none;font-size:18px;cursor:pointer}
+.authError{color:#ff4d4d;font-size:13px;min-height:18px;margin-bottom:10px}
+.login-btn{width:100%;background:#fff;color:#000;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:18px}
+.login-btn:active{transform:scale(.98)}
+.login-link{color:#aaa;font-size:13px;text-decoration:none;display:block;margin-bottom:22px}
+.login-register{color:#888;font-size:13px}
+.login-register a{color:#fff;font-weight:700;text-decoration:none}
