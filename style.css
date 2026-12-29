@@ -294,3 +294,9 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 .login-link{color:#aaa;font-size:13px;text-decoration:none;display:block;margin-bottom:22px}
 .login-register{color:#888;font-size:13px}
 .login-register a{color:#fff;font-weight:700;text-decoration:none}
+/* ===== INSCRIPTION : correctifs ===== */
+.authScreen button:not(.eyeBtn){width:100%;background:#fff;color:#000;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;margin:14px 0 18px}
+.authScreen a{color:#fff;font-weight:700;text-decoration:none}
+.authScreen label{color:#ccc;font-size:14px}
+.authScreen input[type="radio"]{width:auto;margin:0 6px 0 14px;accent-color:#fff;transform:scale(1.2)}
+.authScreen input[type="date"]{color-scheme:dark}
