@@ -1411,3 +1411,48 @@ document.addEventListener('click', e => {
   if(!e.target.closest('.msgOptions') && !e.target.closest('.bubble')) closeMsgOptions();
 });
 chatMessages.addEventListener('contextmenu', e => e.preventDefault());
+// --- Présence en ligne : ligne de cœur ---
+function setMyPresence(){
+  if(!currentUser) return;
+  updateDoc(doc(db,"users",currentUser.uid),{
+    online:true,
+    lastSeen:Date.now()
+  }).catch(()=>{});
+}
+setInterval(setMyPresence,20000);
+setTimeout(setMyPresence,2000);
+window.addEventListener('beforeunload',()=>{
+  if(currentUser) updateDoc(doc(db,"users",currentUser.uid),{online:false,lastSeen:Date.now()});
+});
+
+let watchedFriendId = null;
+let unsubPresence = null;
+
+setInterval(()=>{
+  if(!currentFriendId || currentFriendId === watchedFriendId) return;
+  watchedFriendId = currentFriendId;
+  if(unsubPresence) unsubPresence();
+
+  unsubPresence = onSnapshot(doc(db,"users",currentFriendId), snap=>{
+    const u = snap.data() || {};
+    const isOnline = u.online && (Date.now() - (u.lastSeen||0) < 45000);
+    const el = document.getElementById('chatStatus');
+    if(!el) return;
+
+    if(isOnline){
+      el.classList.add('online');
+      el.innerHTML = `Actif maintenant
+        <svg class="heartLine" viewBox="0 0 52 16">
+          <path d="M0 8 H14 L19 1 L25 15 L30 8 H52"/>
+        </svg>`;
+    }else{
+      el.classList.remove('online');
+      if(u.lastSeen){
+        const min = Math.floor((Date.now()-u.lastSeen)/60000);
+        el.textContent = min < 1 ? "Vu à l'instant" : "Vu il y a " + min + " min";
+      }else{
+        el.textContent = "Conversation privée";
+      }
+    }
+  });
+},1000);
