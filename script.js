@@ -1410,3 +1410,4 @@ chatMessages.addEventListener('pointercancel', () => clearTimeout(pressTimer));
 document.addEventListener('click', e => {
   if(!e.target.closest('.msgOptions') && !e.target.closest('.bubble')) closeMsgOptions();
 });
+chatMessages.addEventListener('contextmenu', e => e.preventDefault());

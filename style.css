@@ -237,3 +237,15 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 @keyframes optionPop{
   to{opacity:1;transform:translateX(0) scale(1)}
 }
+.bubble{
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+.msgOptions button{
+  width:54px !important;
+  height:54px !important;
+  min-width:54px;
+  padding:0 !important;
+  flex:none;
+}
