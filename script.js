@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
@@ -77,15 +77,26 @@ document.querySelectorAll(".chat").forEach(c => {
 
 $("backBtn").onclick = () => $("chatScreen").classList.add("hidden");
 
-function sendMsg(){
-  const text = $("msgInput").value.trim();
-  if (!text) return;
-  const div = document.createElement("div");
-  div.className = "bubble me";
-  div.textContent = text;
-  $("messages").appendChild(div);
-  $("msgInput").value = "";
-  $("messages").scrollTop = $("messages").scrollHeight;
+async function sendMsg(){
+  const inp = $("msgInput"), text = inp.value.trim();
+  if(!text) return;
+  inp.value = "";
+  try{
+    await addDoc(collection(db,"messages"),{
+      text,
+      email: auth.currentUser?.email || "inconnu",
+      createdAt: serverTimestamp()
+    });
+  }catch(e){ alert("Erreur envoi : " + e.message); }
 }
-$("sendBtn").onclick = sendMsg;
-$("msgInput").onkeydown = e => { if (e.key === "Enter") sendMsg(); };
+onSnapshot(query(collection(db,"messages"), orderBy("createdAt")), snap=>{
+  const box = $("msgs"); box.innerHTML = "";
+  snap.forEach(d=>{
+    const m = d.data();
+    const div = document.createElement("div");
+    div.className = "bubble " + (m.email === auth.currentUser?.email ? "me" : "other");
+    div.textContent = (m.email === auth.currentUser?.email ? "" : m.email.split("@")[0] + " : ") + m.text;
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+});
