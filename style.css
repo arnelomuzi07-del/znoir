@@ -80,3 +80,15 @@ nav button.active{color:#fff}
 #messages{background:transparent}
 .chat-bar{background:transparent}
 .chat-head{background:transparent}
+#splash img{animation:tilt 1.6s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes tilt{from{transform:scale(1.03) rotate(-.6deg)}to{transform:scale(1.03) rotate(.6deg)}}
+#stream{position:absolute;left:57.5%;top:39%;width:7px;height:24%;border-radius:6px;background:repeating-linear-gradient(#000 0 12px,#333 12px 20px);animation:flow .35s linear infinite;opacity:.9}
+@keyframes flow{to{background-position:0 20px}}
+#bubbles{position:absolute;left:54%;top:63%;width:16%;height:12%}
+#bubbles i{position:absolute;bottom:0;width:8px;height:8px;border:2px solid #aaa;border-radius:50%;animation:up 1.4s infinite}
+#bubbles i:nth-child(2){left:25%;animation-delay:.3s}
+#bubbles i:nth-child(3){left:50%;animation-delay:.6s}
+#bubbles i:nth-child(4){left:70%;animation-delay:.9s}
+#bubbles i:nth-child(5){left:85%;animation-delay:.15s}
+@keyframes up{to{transform:translateY(-55px);opacity:0}}
+#bar,#pct{display:none}
