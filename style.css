@@ -300,3 +300,18 @@ header .logo { font-size:29px; font-weight:900; letter-spacing:3px; }
 .authScreen label{color:#ccc;font-size:14px}
 .authScreen input[type="radio"]{width:auto;margin:0 6px 0 14px;accent-color:#fff;transform:scale(1.2)}
 .authScreen input[type="date"]{color-scheme:dark}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:20px 16px 10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{font-size:42px;margin:0}
+.title-row span{color:#888;font-size:15px}
+.top-actions{display:flex;gap:12px}
+.top-actions button{width:52px;height:52px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:26px}
+.top-buttons{display:flex;gap:14px;padding:10px 16px}
+.top-buttons button{width:64px;height:64px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:26px}
+.hidden{display:none!important}
+body{background:#000}
+.screen{max-width:430px;margin:0 auto;min-height:100dvh}
+.screen{width:min(100%,430px)!important;max-width:430px!important;margin:0 auto!important}
+.top-bar{padding-top:28px!important}
+.top-buttons{justify-content:space-between!important}
+.top-buttons button,.top-actions button{background:#26262a!important}

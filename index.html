@@ -22,11 +22,16 @@
 <img id="zflashViewerImg" style="width:100%;height:calc(100% - 80px);object-fit:contain">
 </div>
   <main id="homePage" style="display:none">
-  <header><div class="logo">Z NOIR</div></header>
-  <div class="search-container"><div class="search-box">
-    <span>⌕</span>
-    <input type="search" id="search" placeholder="Rechercher un utilisateur...">
-  </div></div>
+<header class="top-bar"><div class="title-row"><h1>Messages</h1><span>Z NOIR</span></div><div class="top-actions"><button id="plusBtn">+</button><button>...</button></div></header><div class="top-buttons">
+<div class="top-buttons">
+<button id="searchBtn" title="Rechercher">🔍</button>
+  <button title="Journal">📰</button>
+  <button title="Page">📄</button>
+  <button title="Lecteur">▶️</button>
+</div>
+<div id="searchBox" class="hidden">
+<input type="text" id="search" placeholder="Rechercher un utilisateur...">
+</div>
   <div class="profile" onclick="openProfile()">
     <div class="profile-avatar" id="homeAvatar">?</div>
     <div class="profile-info"><h3 id="homeName">Chargement...</h3><p>Mon profil ›</p></div>
