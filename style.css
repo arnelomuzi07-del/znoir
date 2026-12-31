@@ -6,9 +6,7 @@ header{display:flex;justify-content:space-between;align-items:center}
 .title h1{font-size:34px}
 .title span{color:#8a8a8e;font-weight:bold;letter-spacing:1px}
 .actions{display:flex;align-items:center;gap:12px}
-.actions button{width:46px;height:46px;border-radius:50%;border:0;background:#26262a;color:#fff;font-size:18px}
-.actions .plain{background:none;font-size:34px}
-.big-actions{display:flex;gap:14px;margin:22px 0}
+#plusBtn{width:46px;height:46px;border-radius:50%;border:0;background:#26262a;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}.actions .plain{background:#26262a;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;line-height:1}.big-actions{display:flex;gap:14px;margin:22px 0}
 .big-actions button{flex:1;height:76px;border-radius:38px;border:0;background:#26262a;color:#fff;font-size:30px}
 .stories{display:flex;gap:16px;overflow-x:auto;padding-bottom:18px}
 .story{text-align:center;font-size:13px;color:#ccc}
@@ -92,3 +90,21 @@ nav button.active{color:#fff}
 #bubbles i:nth-child(5){left:85%;animation-delay:.15s}
 @keyframes up{to{transform:translateY(-55px);opacity:0}}
 #bar,#pct{display:none}
+.page{overflow-y:auto;padding-bottom:80px}
+.profile-head{text-align:center;padding:24px 16px 8px}
+.profile-avatar{width:90px;height:90px;border-radius:50%;background:#7c3aed;color:#fff;font-size:38px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.profile-head h2{margin:0}
+.profile-user{color:#a78bfa;margin:4px 0}
+.profile-bio{color:#ccc;margin:4px 0}
+.profile-stats{color:#aaa}
+#newPostBtn{background:#7c3aed;color:#fff;border:0;padding:12px 24px;border-radius:24px;font-size:16px;margin-top:8px}
+.posts-title{padding:16px 16px 0}
+.post{background:#1a1a22;margin:12px;border-radius:16px;padding:14px}
+.post-head{display:flex;gap:10px;align-items:center}
+.post-head small{color:#999}
+.mini-avatar{width:40px;height:40px;border-radius:50%;background:#7c3aed;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.post-video,.post-photo{height:220px;border-radius:12px;background:#2a2a35;color:#888;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative}
+.post-video span{position:absolute;right:10px;bottom:8px;font-size:13px;background:#000a;padding:2px 8px;border-radius:8px;color:#fff}
+.post-photo{font-size:16px;letter-spacing:3px}
+.post-actions{display:flex;gap:18px;margin-top:10px}
+.post-actions button{background:none;border:0;color:#fff;font-size:16px}

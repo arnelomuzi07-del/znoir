@@ -34,12 +34,36 @@
 <div class="chat"><div class="avatar">H</div><div class="info"><b>Hugo Bernard</b><p>✓✓ Merci ! C'est nickel</p></div><div class="meta"><span>Hier</span></div></div>
 <div class="chat"><div class="avatar">I</div><div class="info"><b>Inès Diallo</b><p>On regarde ça ce soir ?</p></div><div class="meta"><span>21:32</span><i class="dot"></i></div></div>
 </div>
-
+<section id="profilePage" class="page hidden">
+  <div class="profile-head">
+    <div class="profile-avatar">A</div>
+    <h2 id="profileName">Arnel Muzi</h2>
+    <p class="profile-user">@arnel</p>
+    <p class="profile-bio">Ma bio ici...</p>
+    <p class="profile-stats"><b>2</b> publications · <b>48</b> amis</p>
+    <button id="newPostBtn">+ Nouvelle publication</button>
+  </div>
+  <h3 class="posts-title">Mes publications</h3>
+  <div id="postsList">
+    <article class="post">
+      <div class="post-head"><div class="mini-avatar">A</div><div><b>Arnel Muzi</b><br><small>il y a 2h</small></div></div>
+      <p>Regardez ça 🔥</p>
+      <div class="post-video">▶<span>0:32</span></div>
+      <div class="post-actions"><button>❤️ 12</button><button>💬 3</button></div>
+    </article>
+    <article class="post">
+      <div class="post-head"><div class="mini-avatar">A</div><div><b>Arnel Muzi</b><br><small>hier</small></div></div>
+      <p>Belle journée</p>
+      <div class="post-photo">PHOTO</div>
+      <div class="post-actions"><button>❤️ 5</button><button>💬 1</button></div>
+    </article>
+  </div>
+</section>
 <nav>
-<button class="active">💬<span>Messages</span></button>
-<button>👥<span>Contacts</span></button>
-<button>🔔<span>Notifications</span></button>
-<button>👤<span>Profil</span></button>
+<button id="navMessages" class="active">💬 <span>Messages</span></button>
+<button id="navContacts">👥 <span>Contacts</span></button>
+<button id="navNotifs">🔔 <span>Notifications</span></button>
+<button id="navProfile">👤 <span>Profil</span></button>
 </nav>
 </main>
 <section id="searchPage" class="hidden">
@@ -65,7 +89,7 @@
   </div>
 </section>
 <script type="module" src="script.js"></script>
-<section id="loginScreen" class="auth">
+<section id="loginScreen" class="auth hidden">
 <div class="logo">Z</div>
 <h2>Z NOIR</h2>
 <div class="auth-form">

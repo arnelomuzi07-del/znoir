@@ -1,11 +1,17 @@
 import { auth, db } from "./firebase.js";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
     .forEach(s => $(s).classList.toggle("hidden", s !== id));
 };
+let firstCheck = true;
+onAuthStateChanged(auth, function(user){
+  if(!firstCheck) return;
+  firstCheck = false;
+  if(user){ show("homePage"); } else { show("loginScreen"); }
+});
 
 const goSave = (name, email) => {
   $("saveName").textContent = name;
@@ -135,3 +141,16 @@ $("plusBtn").onclick = async function(){
 };
 $("searchBack").onclick = function(){ $("searchPage").classList.add("hidden"); $("homePage").classList.remove("hidden"); };
 $("userSearch").oninput = function(e){ renderUsers(e.target.value); };
+const homeParts = document.querySelectorAll('.big-actions, .stories, #chatList');
+const profilePage = document.getElementById('profilePage');
+const navBtns = document.querySelectorAll('.bottom-nav button');
+
+function showTab(btn, profile) {
+  homeParts.forEach(el => el.classList.toggle('hidden', profile));
+  profilePage.classList.toggle('hidden', !profile);
+  navBtns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+document.getElementById('navProfile').onclick = e => showTab(e.currentTarget, true);
+document.getElementById('navMessages').onclick = e => showTab(e.currentTarget, false);
