@@ -1,0 +1,11 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:Arial,sans-serif}
+.screen{max-width:430px;margin:0 auto;min-height:100dvh;padding:20px 16px}
+.hidden{display:none!important}
+.top-bar{display:flex;justify-content:space-between;align-items:center}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{font-size:40px}
+.title-row span{color:#888}
+.top-actions{display:flex;gap:10px}
+.top-actions button,.top-buttons button{width:56px;height:56px;border-radius:50%;border:0;background:#26262a;color:#fff;font-size:24px}
+.top-buttons{display:flex;justify-content:space-between;margin:18px 0}
