@@ -1,3 +1,6 @@
+import { auth, db } from "./firebase.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
@@ -11,11 +14,17 @@ const goSave = (name, email) => {
   show("saveScreen");
 };
 
-$("loginBtn").onclick = () => {
+$("loginBtn").onclick = async () => {
   const email = $("email").value.trim();
+  const pass = $("password").value;
   if (!email.endsWith("@gmail.com")) return alert("Entre une adresse Gmail valide");
-  if (!$("password").value) return alert("Entre ton mot de passe");
-  goSave(email.split("@")[0], email);
+  if (!pass) return alert("Entre ton mot de passe");
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    goSave(email.split("@")[0], email);
+  } catch(e) {
+    alert("Compte introuvable ou mot de passe incorrect");
+  }
 };
 
 $("registerLink").onclick = e => { e.preventDefault(); show("signupScreen"); };
@@ -24,7 +33,7 @@ $("openTerms").onclick = e => { e.preventDefault(); show("termsScreen"); };
 $("openPrivacy").onclick = e => { e.preventDefault(); show("privacyScreen"); };
 document.querySelectorAll(".backLegal").forEach(b => b.onclick = () => show("signupScreen"));
 
-$("signupBtn").onclick = () => {
+$("signupBtn").onclick = async () => {
   const name = $("suName").value.trim();
   const email = $("suEmail").value.trim();
   if (!name) return alert("Entre ton nom");
@@ -33,9 +42,16 @@ $("signupBtn").onclick = () => {
   const age = (Date.now() - new Date(birth)) / 31557600000;
   if (age < 13) return alert("Tu dois avoir au moins 13 ans");
   if (!email.endsWith("@gmail.com")) return alert("Entre une adresse Gmail");
-const pwd = $("suPassword").value;
+  const pwd = $("suPassword").value;
   if (!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(pwd))
-    return alert("Mot de passe : 8 caractères minimum, avec lettres, chiffres et un symbole");  goSave(name, email);
+    return alert("Mot de passe : 8 caractères minimum, avec lettres, chiffres et un symbole");
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pwd);
+    await setDoc(doc(db, "users", cred.user.uid), { name, email, birth });
+    goSave(name, email);
+  } catch(e) {
+    alert("Erreur : " + e.message);
+  }
 };
 
 $("saveBtn").onclick = () => { localStorage.setItem("znoirSaved","1"); show("homePage"); };
