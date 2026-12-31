@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase.js";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
@@ -47,7 +47,7 @@ $("signupBtn").onclick = async () => {
     return alert("Mot de passe : 8 caractères minimum, avec lettres, chiffres et un symbole");
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pwd);
-    await setDoc(doc(db, "users", cred.user.uid), { name, email, birth });
+    await setDoc(doc(db, "users", cred.user.uid), { name, email, birth, createdAt: serverTimestamp() });
     goSave(name, email);
   } catch(e) {
     alert("Erreur : " + e.message);
@@ -90,7 +90,7 @@ async function sendMsg(){
   }catch(e){ alert("Erreur envoi : " + e.message); }
 }
 onSnapshot(query(collection(db,"messages"), orderBy("createdAt")), snap=>{
-  const box = $("msgs"); box.innerHTML = "";
+  const box = $("messages"); box.innerHTML = "";
   snap.forEach(d=>{
     const m = d.data();
     const div = document.createElement("div");
@@ -100,3 +100,38 @@ onSnapshot(query(collection(db,"messages"), orderBy("createdAt")), snap=>{
   });
   box.scrollTop = box.scrollHeight;
 });
+let allUsers = [];
+function renderUsers(filter){
+  filter = filter || "";
+  const box = $("recentUsers"); box.innerHTML = "";
+  const list = allUsers.filter(function(u){ return u.name.toLowerCase().includes(filter.toLowerCase()); });
+  if(!list.length){ box.innerHTML = "<p style='color:#999'>Aucun utilisateur trouvé</p>"; return; }
+  list.forEach(function(u){
+    const row = document.createElement("div");
+    row.className = "chat";
+    const av = u.photo ? '<img src="' + u.photo + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover">' : u.name[0].toUpperCase();
+    row.innerHTML = '<div class="avatar">' + av + '</div><div class="chat-info"><b></b><small></small></div><button style="margin-left:auto;background:#fff;color:#000;border:0;padding:8px 14px;border-radius:999px;font-weight:bold">Ajouter</button>';
+    row.querySelector("b").textContent = u.name;
+    row.querySelector("small").textContent = "@" + u.email.split("@")[0];
+    row.querySelector("button").onclick = function(){
+      const item = document.createElement("div");
+      item.className = "chat";
+      item.innerHTML = '<div class="avatar">' + u.name[0].toUpperCase() + '</div><div class="chat-info"><b></b><small>Dis bonjour</small></div>';
+      item.querySelector("b").textContent = u.name;
+      item.onclick = function(){ $("chatName").textContent = u.name; $("homePage").classList.add("hidden"); $("chatScreen").classList.remove("hidden"); };
+      $("chatList").prepend(item);
+      $("searchPage").classList.add("hidden"); $("homePage").classList.remove("hidden");
+    };
+    box.appendChild(row);
+  });
+}
+$("plusBtn").onclick = async function(){
+  $("homePage").classList.add("hidden");
+  $("searchPage").classList.remove("hidden");
+  const snap = await getDocs(collection(db,"users"));
+  allUsers = snap.docs.map(function(d){ const u = d.data(); u.name = u.name || "Utilisateur"; u.email = u.email || ""; return u; }).filter(function(u){ return u.email !== (auth.currentUser && auth.currentUser.email); });
+  allUsers.sort(function(a,b){ return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
+  renderUsers();
+};
+$("searchBack").onclick = function(){ $("searchPage").classList.add("hidden"); $("homePage").classList.remove("hidden"); };
+$("userSearch").oninput = function(e){ renderUsers(e.target.value); };

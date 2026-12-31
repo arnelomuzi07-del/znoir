@@ -10,8 +10,7 @@
 <main id="homePage" class="hidden">
 <header>
 <div class="title"><h1>Messages</h1><span>Z NOIR</span></div>
-<div class="actions"><button class="plain">+</button><button>•••</button></div>
-</header>
+<button class="plain" id="plusBtn">+</button></header>
 
 <div class="big-actions">
 <button>⌕</button><button>▤</button><button>▭</button><button>▷</button>
@@ -43,6 +42,17 @@
 <button>👤<span>Profil</span></button>
 </nav>
 </main>
+<section id="searchPage" class="hidden">
+  <header class="chat-head">
+    <button id="searchBack">&lt;</button>
+    <h2>Nouveau message</h2>
+  </header>
+  <div style="padding:12px">
+    <input id="userSearch" placeholder="Rechercher un nom complet..." style="width:100%;padding:13px 16px;border-radius:999px;border:1px solid #555;background:#161616;color:#fff;box-sizing:border-box">
+    <h3 style="color:#fff;margin:18px 4px 10px">Comptes créés récemment</h3>
+    <div id="recentUsers"></div>
+  </div>
+</section>
 <section id="chatScreen" class="hidden">
   <header class="chat-head">
     <button id="backBtn">←</button>
