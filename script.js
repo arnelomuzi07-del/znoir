@@ -1,11 +1,16 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
     .forEach(s => $(s).classList.toggle("hidden", s !== id));
 };
+$('logoutBtn')?.addEventListener('click', async () => {
+  if(!confirm('Se déconnecter ?')) return;
+  try{ await signOut(auth); }catch(e){}
+  show('loginScreen');
+});
 // Bouton retour Android (PWA)
 let backStack = [], byBack = false, ignorePop = false;
 const mainIds = ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"];
@@ -212,12 +217,32 @@ function showPage(btn, page) {
   homeParts.forEach(el => el.classList.toggle('hidden', page !== 'messages'));
   profilePage.classList.toggle('hidden', page !== 'profile');
   contactsPage.classList.toggle('hidden', page !== 'contacts');
-  navBtns.forEach(b => b.classList.remove('active'));
+document.getElementById('journalPage').classList.toggle('hidden', page !== 'journal');  navBtns.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
 document.getElementById('navMessages').onclick = e => showPage(e.currentTarget, 'messages');
 document.getElementById('navContacts').onclick = e => showPage(e.currentTarget, 'contacts');
 document.getElementById('navProfile').onclick = e => showPage(e.currentTarget, 'profile');
+document.getElementById('navJournal').onclick = e => { showPage(e.currentTarget,'journal'); loadJournal(); };
+
+function loadJournal(){
+  const list = document.getElementById('journalList');
+  list.innerHTML = '<p style="text-align:center;opacity:.6">Chargement...</p>';
+  onSnapshot(collection(db,"flashes"), snap => {
+    const items = [];
+    snap.forEach(d => items.push(d.data()));
+    items.sort((a,b) => (b.publishedAt||0) - (a.publishedAt||0));
+    if(!items.length){ list.innerHTML = '<p style="text-align:center;opacity:.6">Aucune publication pour le moment</p>'; return; }
+    list.innerHTML = items.map(f => `
+      <article style="background:#111;border-radius:16px;overflow:hidden">
+        <div style="padding:10px 12px;font-weight:600">${(f.email||'Utilisateur').split('@')[0]}</div>
+        ${f.type === 'video' || (f.url||'').includes('.mp4')
+          ? <video src="${f.url}" controls playsinline style="width:100%;max-height:70vh;background:#000"></video>
+          : `<img src="${f.url}" style="width:100%;display:block">`}
+        ${f.text ? <p style="padding:10px 12px;margin:0">${f.text}</p> : ''}
+      </article>`).join('');
+  });
+}
 // ===== Z FLASH =====
 let pendingFlash = { type: null, file: null, song: null };
 let myFlash = null;
@@ -326,6 +351,10 @@ async function publishFlash() {
   publishedAt: Date.now(),
   expiresAt: Date.now() + 24 * 60 * 60 * 1000
 };
+await addDoc(collection(db,"flashes"),{
+  ...myFlash,
+  email: auth.currentUser?.email || "inconnu"
+});
 localStorage.setItem('myFlash', JSON.stringify(myFlash));
     myStory.classList.add('has-flash');
     closeFlashPreview();

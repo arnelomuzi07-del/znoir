@@ -17,8 +17,7 @@
 </div>
 
 <div class="stories">
-<div class="story"><div class="ring plus">+</div><span>Vous</span></div>
-</div>
+<div class="story" id="myStory"><div class="story-ring"><img id="myAvatar" alt=""></div><div class="story-plus">+</div><span>Vous</span></div></div>
 <div class="external-stories">
   <div class="ext-head"><span>Stories Facebook</span><a href="https://www.facebook.com/stories" target="_blank">Voir ›</a></div>
 
@@ -78,6 +77,15 @@
     <p class="profile-stats"><b>2</b> publications · <b>48</b> amis</p>
     <button id="newPostBtn">+ Nouvelle publication</button>
   </div>
+  <button class="settings-btn" id="settingsBtn">⚙️ Paramètres</button>
+<div class="settings-menu" id="settingsMenu" hidden>
+  <button class="setting-item" id="setCompte">🔑 Compte</button>
+  <button class="setting-item" id="setConfidentialite">🔒 Confidentialité</button>
+  <button class="setting-item" id="setNotifications">🔔 Notifications</button>
+  <button class="setting-item" id="setTheme">💬 Discussions / Thème</button>
+  <button class="setting-item" id="setAide">❓ Aide</button>
+  <button class="setting-item logout" id="logoutBtn">🚪 Déconnexion</button>
+</div>
   <h3 class="posts-title">Mes publications</h3>
   <div id="postsList">
     <article class="post">
@@ -94,8 +102,13 @@
     </article>
   </div>
 </section>
-<nav>
+    <section id="journalPage" class="page hidden">
+  <h2 style="padding:16px">Journal</h2>
+  <div id="journalList" style="display:flex;flex-direction:column;gap:16px;padding:0 12px 90px"></div>
+</section>
+<nav class="bottom-nav">
 <button id="navMessages" class="active">💬 <span>Messages</span></button>
+<button id="navJournal"><span>📰</span><small>Journal</small></button>
 <button id="navContacts">👥 <span>Contacts</span></button>
 <button id="navNotifs">🔔 <span>Notifications</span></button>
 <button id="navProfile">👤 <span>Profil</span></button>
@@ -170,7 +183,6 @@
 </div>
 <div class="auth-form"><button class="backLegal">Retour</button></div>
 </section>
-
 <section id="privacyScreen" class="auth hidden">
 <h3>Politique de confidentialité</h3>
 <div class="legal-text">
@@ -183,6 +195,21 @@
 <div class="auth-form"><button class="backLegal">Retour</button></div>
 </section>
 <script type="module" src="script.js"></script>
+<script>
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsMenu = document.getElementById('settingsMenu');
+
+settingsBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  settingsMenu.hidden = !settingsMenu.hidden;
+});
+
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#settingsMenu')){
+    settingsMenu.hidden = true;
+  }
+});
+</script>
 </body>
 <input type="file" id="flashPhoto" accept="image/*" hidden>
 <input type="file" id="flashVideo" accept="video/*" hidden>
