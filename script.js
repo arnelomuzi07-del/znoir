@@ -6,6 +6,58 @@ const show = id => {
   ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"]
     .forEach(s => $(s).classList.toggle("hidden", s !== id));
 };
+// Bouton retour Android (PWA)
+let backStack = [], byBack = false, ignorePop = false;
+const mainIds = ["loginScreen","saveScreen","signupScreen","termsScreen","privacyScreen","homePage"];
+const wasVisible = new WeakMap();
+
+new MutationObserver(muts => {
+  for (const m of muts) {
+    const el = m.target;
+    if (!el.id) continue;
+    const visible = !el.classList.contains("hidden");
+    if (wasVisible.get(el) === visible) continue;
+    wasVisible.set(el, visible);
+
+    if (mainIds.includes(el.id)) {
+      if (visible && !byBack && el.id !== "homePage" && el.id !== "loginScreen") {
+        history.pushState({ screen: el.id }, "");
+      }
+      continue;
+    }
+
+    const s = getComputedStyle(el);
+    const big = el.offsetWidth > innerWidth * 0.8 && el.offsetHeight > innerHeight * 0.5;
+    if (s.position !== "fixed" || !big) continue;
+    if (/toast|loader|spinner|typing/i.test(el.id)) continue;
+
+    if (visible && !byBack && !backStack.includes(el.id)) {
+      backStack.push(el.id);
+      history.pushState({ overlay: el.id }, "");
+    }
+    if (!visible) {
+      backStack = backStack.filter(id => id !== el.id);
+      if (!byBack && history.state && history.state.overlay === el.id) {
+        ignorePop = true;
+        history.back();
+      }
+    }
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+window.addEventListener("popstate", e => {
+  if (ignorePop) { ignorePop = false; return; }
+  byBack = true;
+  const top = backStack.pop();
+  if (top) {
+    $(top).classList.add("hidden");
+  } else if (e.state && e.state.screen) {
+    show(e.state.screen);
+  } else {
+    show("homePage");
+  }
+  setTimeout(() => byBack = false, 50);
+});
 let firstCheck = true;
 onAuthStateChanged(auth, function(user){
   if(!firstCheck) return;
@@ -171,6 +223,15 @@ let pendingFlash = { type: null, file: null, song: null };
 let myFlash = null;
 
 const myStory = document.querySelector('.stories .story');
+try {
+  const saved = JSON.parse(localStorage.getItem('myFlash'));
+  if (saved && saved.expires > Date.now()) {
+    myFlash = saved;
+    myStory.classList.add('has-flash');
+  } else {
+    localStorage.removeItem('myFlash');
+  }
+} catch(e) {}
 myStory.addEventListener('click', () => {
   if (myFlash) openFlashViewer();
   else document.getElementById('flashMenu').hidden = false;
@@ -238,11 +299,24 @@ async function uploadToCloudinary(file) {
   return data.secure_url;
 }
 
+function showToast(msg){
+  let t=document.getElementById('toast');
+  if(!t){
+    t=document.createElement('div');
+    t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9999;transition:opacity .3s;pointer-events:none';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;
+  t.style.opacity='1';
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>t.style.opacity='0',2500);
+}
 async function publishFlash() {
   try {
     let mediaUrl = null;
     if (pendingFlash.file) {
-      alert("⏳ Envoi du flash...");
+      showToast("⏳ Envoi du flash...");
       mediaUrl = await uploadToCloudinary(pendingFlash.file);
     }
   myFlash = {
@@ -255,18 +329,18 @@ async function publishFlash() {
 localStorage.setItem('myFlash', JSON.stringify(myFlash));
     myStory.classList.add('has-flash');
     closeFlashPreview();
-    alert('⚡ Z Flash publié !');
+    showToast('Envoi terminé ✓');
     console.log("URL Cloudinary :", mediaUrl);
   } catch (err) {
-    alert("❌ Erreur d'envoi : " + err.message);
+    showToast("❌ Erreur d'envoi : " + err.message);
   }
 }
 
 function openFlashViewer() {
   const box = document.getElementById('flashViewerMedia');
   box.innerHTML = '';
-  if (myFlash.file) {
-    const url = URL.createObjectURL(myFlash.file);
+  if (myFlash.url) {
+    const url = myFlash.url;
    box.innerHTML = myFlash.type === 'video'
       ? '<video src="' + url + '" controls autoplay></video>'
       : '<img src="' + url + '">';
@@ -290,11 +364,12 @@ function closeFlashViewer() {
 }
 
 document.getElementById('flashDownload').onclick = () => {
-  const file = myFlash.file || myFlash.song;
-  if (!file) return alert('Rien à télécharger');
+  const file = myFlash.url;
+  if (!file) return showToast('Rien à télécharger');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(file);
-  a.download = file.name;
+  a.href = file;
+  a.download = 'z-flash';
+  a.target = '_blank';
   a.click();
 };
 window.pickFlash = pickFlash;
