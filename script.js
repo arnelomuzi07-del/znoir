@@ -166,8 +166,7 @@ async function loadContacts(){
   $("friendsList").innerHTML = "<p style='color:#999;padding:12px'>Chargement des comptes...</p>";
   try{
     const snap = await getDocs(collection(db,"users"));
-    allUsers = snap.docs.map(function(d){ const u = d.data(); u.name = u.name || "Utilisateur"; u.email = u.email || ""; return u; })
-      .filter(function(u){ return u.email !== (auth.currentUser && auth.currentUser.email); });
+allUsers = snap.docs.map(function(d){ const u = d.data(); u.id = d.id; u.name = u.name || "Utilisateur"; u.email = u.email || ""; u.photo = u.photo || "https://ui-avatars.com/api/?name=" + encodeURIComponent(u.name); return u; }).filter(function(u){ return u.email !== (auth.currentUser && auth.currentUser.email); });
     allUsers.sort(function(a,b){ return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
     renderUsers($("friendSearch").value);
   }catch(e){
