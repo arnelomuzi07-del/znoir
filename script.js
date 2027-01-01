@@ -141,7 +141,7 @@ $("plusBtn").onclick = async function(){
 };
 $("searchBack").onclick = function(){ $("searchPage").classList.add("hidden"); $("homePage").classList.remove("hidden"); };
 $("userSearch").oninput = function(e){ renderUsers(e.target.value); };
-const homeParts = document.querySelectorAll('.big-actions, .stories, #chatList');
+const homeParts = document.querySelectorAll('.big-actions, .stories, #chatList, .external-stories');
 const profilePage = document.getElementById('profilePage');
 const navBtns = document.querySelectorAll('.bottom-nav button');
 
@@ -154,3 +154,15 @@ function showTab(btn, profile) {
 
 document.getElementById('navProfile').onclick = e => showTab(e.currentTarget, true);
 document.getElementById('navMessages').onclick = e => showTab(e.currentTarget, false);
+const contactsPage = document.getElementById('contactsPage');
+
+function showPage(btn, page) {
+  homeParts.forEach(el => el.classList.toggle('hidden', page !== 'messages'));
+  profilePage.classList.toggle('hidden', page !== 'profile');
+  contactsPage.classList.toggle('hidden', page !== 'contacts');
+  navBtns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+document.getElementById('navMessages').onclick = e => showPage(e.currentTarget, 'messages');
+document.getElementById('navContacts').onclick = e => showPage(e.currentTarget, 'contacts');
+document.getElementById('navProfile').onclick = e => showPage(e.currentTarget, 'profile');

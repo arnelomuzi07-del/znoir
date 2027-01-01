@@ -25,15 +25,66 @@
 <div class="story"><div class="ring">N</div><span>Nolan</span></div>
 <div class="story"><div class="ring">I</div><span>Inès</span></div>
 </div>
+<div class="external-stories">
+  <div class="ext-head"><span>Stories Facebook</span><a href="https://www.facebook.com/stories" target="_blank">Voir ›</a></div>
+  <div class="ext-row">
+    <a class="ext-story fb" href="https://www.facebook.com/stories" target="_blank"><span class="ext-circle">👤<i>f</i></span>Ami 1</a>
+    <a class="ext-story fb" href="https://www.facebook.com/stories" target="_blank"><span class="ext-circle">👤<i>f</i></span>Ami 2</a>
+    <a class="ext-story fb" href="https://www.facebook.com/stories" target="_blank"><span class="ext-circle">👤<i>f</i></span>Ami 3</a>
+  </div>
 
-<div id="chatList">
-<div class="chat"><div class="avatar">S</div><div class="info"><b>Sarah Moreau</b><p>Tu as vu la photo que je t'ai envoyée ?</p></div><div class="meta"><span>21:32</span><i class="dot"></i></div></div>
-<div class="chat"><div class="avatar">L</div><div class="info"><b>Léo Martin</b><p>Ok parfait, on se retrouve à 20h</p></div><div class="meta"><span>20:14</span></div></div>
-<div class="chat"><div class="avatar">E</div><div class="info"><b>Emma Leroy</b><p>J'arrive dans 10 min, je te préviens</p></div><div class="meta"><span>19:03</span></div></div>
-<div class="chat"><div class="avatar">W</div><div class="info"><b>Week-end Lyon</b><p>Hugo : J'ai réservé l'appart !</p></div><div class="meta"><span>18:47</span></div></div>
-<div class="chat"><div class="avatar">H</div><div class="info"><b>Hugo Bernard</b><p>✓✓ Merci ! C'est nickel</p></div><div class="meta"><span>Hier</span></div></div>
-<div class="chat"><div class="avatar">I</div><div class="info"><b>Inès Diallo</b><p>On regarde ça ce soir ?</p></div><div class="meta"><span>21:32</span><i class="dot"></i></div></div>
+  <div class="ext-head"><span>Stories WhatsApp</span><a href="https://web.whatsapp.com" target="_blank">Voir ›</a></div>
+  <div class="ext-row">
+    <a class="ext-story wa" href="https://web.whatsapp.com" target="_blank"><span class="ext-circle">👤<i>💬</i></span>Ami 1</a>
+    <a class="ext-story wa" href="https://web.whatsapp.com" target="_blank"><span class="ext-circle">👤<i>💬</i></span>Ami 2</a>
+    <a class="ext-story wa" href="https://web.whatsapp.com" target="_blank"><span class="ext-circle">👤<i>💬</i></span>Ami 3</a>
+  </div>
 </div>
+<div id="chatList">
+</div>
+<section id="contactsPage" class="page hidden">
+  <h2 class="page-title">Contacts</h2>
+  <input id="friendSearch" class="search-input" placeholder="🔍 Rechercher un ami...">
+
+  <div id="requestsReceived">
+    <h3 class="section-title">Demandes reçues <span class="badge">2</span></h3>
+    <div class="person">
+      <div class="mini-avatar">O</div>
+      <div class="person-info"><b>Ornella</b><br><small>veut t'ajouter</small></div>
+      <button class="btn-accept">Accepter</button>
+      <button class="btn-refuse">Refuser</button>
+    </div>
+    <div class="person">
+      <div class="mini-avatar">K</div>
+      <div class="person-info"><b>Kevin</b><br><small>veut t'ajouter</small></div>
+      <button class="btn-accept">Accepter</button>
+      <button class="btn-refuse">Refuser</button>
+    </div>
+  </div>
+
+  <div id="requestsSent">
+    <h3 class="section-title">Demandes envoyées</h3>
+    <div class="person">
+      <div class="mini-avatar">S</div>
+      <div class="person-info"><b>Sarah</b><br><small>En attente...</small></div>
+      <button class="btn-refuse">Annuler</button>
+    </div>
+  </div>
+
+  <h3 class="section-title">Mes amis (3)</h3>
+  <div id="friendsList">
+    <div class="person">
+      <div class="mini-avatar">O</div>
+      <div class="person-info"><b>🟢 Ornella</b></div>
+      <button class="btn-message">Message</button>
+    </div>
+    <div class="person">
+      <div class="mini-avatar">K</div>
+      <div class="person-info"><b>⚪ Kevin</b></div>
+      <button class="btn-message">Message</button>
+    </div>
+  </div>
+</section>
 <section id="profilePage" class="page hidden">
   <div class="profile-head">
     <div class="profile-avatar">A</div>
