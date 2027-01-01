@@ -8,10 +8,9 @@
 </head>
 <body>
 <main id="homePage" class="hidden">
-<header>
-<div class="title"><h1>Messages</h1><span>Z NOIR</span></div>
-<button class="plain" id="plusBtn">+</button></header>
-
+<header id="mainHeader">
+<div class="title"><h1 id="pageTitle">Messages</h1><span>Z NOIR</span></div>
+</header>
 <div class="big-actions">
 <button>⌕</button><button>▤</button><button>▭</button><button>▷</button>
 </div>
@@ -20,92 +19,46 @@
 <div class="story" id="myStory"><div class="story-ring"><img id="myAvatar" alt=""></div><div class="story-plus">+</div><span>Vous</span></div></div>
 <div class="external-stories">
   <div class="ext-head"><span>Stories Facebook</span><a href="https://www.facebook.com/stories" target="_blank">Voir ›</a></div>
-
   <div class="ext-head"><span>Stories WhatsApp</span><a href="https://web.whatsapp.com" target="_blank">Voir ›</a></div>
 </div>
-<div id="chatList">
-</div>
+<div id="chatList"></div>
+
 <section id="contactsPage" class="page hidden">
   <h2 class="page-title">Contacts</h2>
-  <input id="friendSearch" class="search-input" placeholder="🔍 Rechercher un ami...">
-
-  <div id="requestsReceived">
-    <h3 class="section-title">Demandes reçues <span class="badge">2</span></h3>
-    <div class="person">
-      <div class="mini-avatar">O</div>
-      <div class="person-info"><b>Ornella</b><br><small>veut t'ajouter</small></div>
-      <button class="btn-accept">Accepter</button>
-      <button class="btn-refuse">Refuser</button>
-    </div>
-    <div class="person">
-      <div class="mini-avatar">K</div>
-      <div class="person-info"><b>Kevin</b><br><small>veut t'ajouter</small></div>
-      <button class="btn-accept">Accepter</button>
-      <button class="btn-refuse">Refuser</button>
-    </div>
-  </div>
-
-  <div id="requestsSent">
-    <h3 class="section-title">Demandes envoyées</h3>
-    <div class="person">
-      <div class="mini-avatar">S</div>
-      <div class="person-info"><b>Sarah</b><br><small>En attente...</small></div>
-      <button class="btn-refuse">Annuler</button>
-    </div>
-  </div>
-
-  <h3 class="section-title">Mes amis (3)</h3>
-  <div id="friendsList">
-    <div class="person">
-      <div class="mini-avatar">O</div>
-      <div class="person-info"><b>🟢 Ornella</b></div>
-      <button class="btn-message">Message</button>
-    </div>
-    <div class="person">
-      <div class="mini-avatar">K</div>
-      <div class="person-info"><b>⚪ Kevin</b></div>
-      <button class="btn-message">Message</button>
-    </div>
-  </div>
+  <input id="friendSearch" class="search-input" placeholder="🔍 Rechercher un vrai compte...">
+  <div id="requestsReceived"></div>
+  <div id="requestsSent"></div>
+  <h3 class="section-title">Comptes créés</h3>
+  <div id="friendsList"></div>
 </section>
+
 <section id="profilePage" class="page hidden">
   <div class="profile-head">
     <div class="profile-avatar">A</div>
     <h2 id="profileName">Arnel Muzi</h2>
     <p class="profile-user">@arnel</p>
     <p class="profile-bio">Ma bio ici...</p>
-    <p class="profile-stats"><b>2</b> publications · <b>48</b> amis</p>
+    <p class="profile-stats"><b>0</b> publications · <b>0</b> amis</p>
     <button id="newPostBtn">+ Nouvelle publication</button>
   </div>
   <button class="settings-btn" id="settingsBtn">⚙️ Paramètres</button>
-<div class="settings-menu" id="settingsMenu" hidden>
-  <button class="setting-item" id="setCompte">🔑 Compte</button>
-  <button class="setting-item" id="setConfidentialite">🔒 Confidentialité</button>
-  <button class="setting-item" id="setNotifications">🔔 Notifications</button>
-  <button class="setting-item" id="setTheme">💬 Discussions / Thème</button>
-  <button class="setting-item" id="setAide">❓ Aide</button>
-  <button class="setting-item logout" id="logoutBtn">🚪 Déconnexion</button>
-</div>
-  <h3 class="posts-title">Mes publications</h3>
-  <div id="postsList">
-    <article class="post">
-      <div class="post-head"><div class="mini-avatar">A</div><div><b>Arnel Muzi</b><br><small>il y a 2h</small></div></div>
-      <p>Regardez ça 🔥</p>
-      <div class="post-video">▶<span>0:32</span></div>
-      <div class="post-actions"><button>❤️ 12</button><button>💬 3</button></div>
-    </article>
-    <article class="post">
-      <div class="post-head"><div class="mini-avatar">A</div><div><b>Arnel Muzi</b><br><small>hier</small></div></div>
-      <p>Belle journée</p>
-      <div class="post-photo">PHOTO</div>
-      <div class="post-actions"><button>❤️ 5</button><button>💬 1</button></div>
-    </article>
+  <div class="settings-menu" id="settingsMenu" hidden>
+    <button class="setting-item" id="setCompte">🔑 Compte</button>
+    <button class="setting-item" id="setConfidentialite">🔒 Confidentialité</button>
+    <button class="setting-item" id="setNotifications">🔔 Notifications</button>
+    <button class="setting-item" id="setTheme">💬 Discussions / Thème</button>
+    <button class="setting-item" id="setAide">❓ Aide</button>
+    <button class="setting-item logout" id="logoutBtn">🚪 Déconnexion</button>
   </div>
+  <h3 class="posts-title">Mes publications</h3>
+  <div id="postsList"></div>
 </section>
-    <section id="journalPage" class="page hidden">
+
+<section id="journalPage" class="page hidden">
   <h2 style="padding:16px">Journal</h2>
   <div id="journalList" style="display:flex;flex-direction:column;gap:16px;padding:0 12px 90px"></div>
 </section>
+
 <nav class="bottom-nav">
 <button id="navMessages" class="active">💬 <span>Messages</span></button>
 <button id="navJournal"><span>📰</span><small>Journal</small></button>
@@ -114,17 +67,7 @@
 <button id="navProfile">👤 <span>Profil</span></button>
 </nav>
 </main>
-<section id="searchPage" class="hidden">
-  <header class="chat-head">
-    <button id="searchBack">&lt;</button>
-    <h2>Nouveau message</h2>
-  </header>
-  <div style="padding:12px">
-    <input id="userSearch" placeholder="Rechercher un nom complet..." style="width:100%;padding:13px 16px;border-radius:999px;border:1px solid #555;background:#161616;color:#fff;box-sizing:border-box">
-    <h3 style="color:#fff;margin:18px 4px 10px">Comptes créés récemment</h3>
-    <div id="recentUsers"></div>
-  </div>
-</section>
+
 <section id="chatScreen" class="hidden">
   <header class="chat-head">
     <button id="backBtn">←</button>
@@ -136,19 +79,20 @@
     <button id="sendBtn">Envoyer</button>
   </div>
 </section>
-<script type="module" src="script.js"></script>
+
 <section id="loginScreen" class="auth hidden">
 <div class="logo">Z</div>
 <h2>Z NOIR</h2>
 <div class="auth-form">
 <input id="email" type="email" placeholder="Gmail">
-<div class="pass-wrap"><input id="password" type="password" placeholder="Mot de passe"><span class="eye" data-target="Password">👁</span></div>
+<div class="pass-wrap"><input id="password" type="password" placeholder="Mot de passe"><span class="eye" data-target="password">👁</span></div>
 <button id="loginBtn">Se connecter</button>
 <a href="#" id="forgotLink">Mot de passe oublié ?</a>
 <p>Vous n'avez pas de compte ? <a href="#" id="registerLink">Inscription</a></p>
 </div>
 <button class="lang">Français ⌄</button>
 </section>
+
 <section id="saveScreen" class="auth hidden">
 <div class="logo-small">Z</div>
 <div class="profile-pic" id="saveAvatar">A</div>
@@ -159,13 +103,15 @@
 <button id="skipBtn" class="ghost-btn">Ne pas enregistrer</button>
 </div>
 </section>
+
 <section id="signupScreen" class="auth hidden">
 <div class="logo">Z</div>
 <div class="auth-form">
 <input id="suName" placeholder="Nom complet">
 <input id="suBirth" type="date">
 <input id="suEmail" type="email" placeholder="Adresse Gmail">
-<div class="pass-wrap"><input id="suPassword" type="password" placeholder="Mot de passe"><span class="eye" data-target="suPassword">👁</span></div><p class="legal">En créant un compte, tu acceptes nos <a href="#" id="openTerms">Conditions d'utilisation</a> et notre <a href="#" id="openPrivacy">Politique de confidentialité</a>.</p>
+<div class="pass-wrap"><input id="suPassword" type="password" placeholder="Mot de passe"><span class="eye" data-target="suPassword">👁</span></div>
+<p class="legal">En créant un compte, tu acceptes nos <a href="#" id="openTerms">Conditions d'utilisation</a> et notre <a href="#" id="openPrivacy">Politique de confidentialité</a>.</p>
 <button id="signupBtn">Créer mon compte</button>
 </div>
 <p class="switch">Déjà un compte ? <a href="#" id="backLogin">Se connecter</a></p>
@@ -183,6 +129,7 @@
 </div>
 <div class="auth-form"><button class="backLegal">Retour</button></div>
 </section>
+
 <section id="privacyScreen" class="auth hidden">
 <h3>Politique de confidentialité</h3>
 <div class="legal-text">
@@ -194,23 +141,7 @@
 </div>
 <div class="auth-form"><button class="backLegal">Retour</button></div>
 </section>
-<script type="module" src="script.js"></script>
-<script>
-const settingsBtn = document.getElementById('settingsBtn');
-const settingsMenu = document.getElementById('settingsMenu');
 
-settingsBtn.addEventListener('click', function(e){
-  e.stopPropagation();
-  settingsMenu.hidden = !settingsMenu.hidden;
-});
-
-document.addEventListener('click', function(e){
-  if(!e.target.closest('#settingsMenu')){
-    settingsMenu.hidden = true;
-  }
-});
-</script>
-</body>
 <input type="file" id="flashPhoto" accept="image/*" hidden>
 <input type="file" id="flashVideo" accept="video/*" hidden>
 <input type="file" id="flashSong" accept="audio/*" hidden>
@@ -247,4 +178,18 @@ document.addEventListener('click', function(e){
   <p id="flashViewerSong"></p>
   <button id="flashDownload">⬇️ TÉLÉCHARGER</button>
 </div>
+
+<script>
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsMenu = document.getElementById('settingsMenu');
+settingsBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  settingsMenu.hidden = !settingsMenu.hidden;
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#settingsMenu')) settingsMenu.hidden = true;
+});
+</script>
+<script type="module" src="script.js"></script>
+</body>
 </html>
