@@ -166,3 +166,139 @@ function showPage(btn, page) {
 document.getElementById('navMessages').onclick = e => showPage(e.currentTarget, 'messages');
 document.getElementById('navContacts').onclick = e => showPage(e.currentTarget, 'contacts');
 document.getElementById('navProfile').onclick = e => showPage(e.currentTarget, 'profile');
+// ===== Z FLASH =====
+let pendingFlash = { type: null, file: null, song: null };
+let myFlash = null;
+
+const myStory = document.querySelector('.stories .story');
+myStory.addEventListener('click', () => {
+  if (myFlash) openFlashViewer();
+  else document.getElementById('flashMenu').hidden = false;
+});
+
+function closeFlashMenu() {
+  document.getElementById('flashMenu').hidden = true;
+}
+function closeFlashPreview() {
+  document.getElementById('flashPreview').hidden = true;
+}
+
+function pickFlash(type) {
+  closeFlashMenu();
+  pendingFlash = { type, file: null, song: null };
+  if (type === 'photo' || type === 'song')
+    document.getElementById('flashPhoto').click();
+  else if (type === 'video')
+    document.getElementById('flashVideo').click();
+  else showFlashPreview();
+}
+
+document.getElementById('flashPhoto').onchange = e => {
+  pendingFlash.file = e.target.files[0];
+  if (pendingFlash.type === 'song')
+    document.getElementById('flashSong').click();
+  else showFlashPreview();
+};
+document.getElementById('flashVideo').onchange = e => {
+  pendingFlash.file = e.target.files[0];
+  showFlashPreview();
+};
+document.getElementById('flashSong').onchange = e => {
+  pendingFlash.song = e.target.files[0];
+  showFlashPreview();
+};
+
+function showFlashPreview() {
+  const box = document.getElementById('flashPreviewMedia');
+  box.innerHTML = '';
+  if (pendingFlash.file) {
+    const url = URL.createObjectURL(pendingFlash.file);
+    box.innerHTML = pendingFlash.type === 'video'
+      ? '<video src="' + url + '" controls></video>'
+      : '<img src="' + url + '">';
+  }
+  document.getElementById('flashSongName').textContent =
+    pendingFlash.song ? '🎵 ' + pendingFlash.song.name : '';
+  document.getElementById('flashPreview').hidden = false;
+}
+
+const CLOUDINARY_CLOUD_NAME = "bvp7mu8z";
+const CLOUDINARY_UPLOAD_PRESET = "nova_upload";
+
+async function uploadToCloudinary(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const res = await fetch(
+    "https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/auto/upload",
+    { method: "POST", body: formData }
+  );
+  const data = await res.json();
+  if (!data.secure_url) throw new Error(data.error?.message || "Upload échoué");
+  return data.secure_url;
+}
+
+async function publishFlash() {
+  try {
+    let mediaUrl = null;
+    if (pendingFlash.file) {
+      alert("⏳ Envoi du flash...");
+      mediaUrl = await uploadToCloudinary(pendingFlash.file);
+    }
+  myFlash = {
+  ...pendingFlash,
+  url: mediaUrl,
+  text: document.getElementById('flashText').value,
+  publishedAt: Date.now(),
+  expiresAt: Date.now() + 24 * 60 * 60 * 1000
+};
+localStorage.setItem('myFlash', JSON.stringify(myFlash));
+    myStory.classList.add('has-flash');
+    closeFlashPreview();
+    alert('⚡ Z Flash publié !');
+    console.log("URL Cloudinary :", mediaUrl);
+  } catch (err) {
+    alert("❌ Erreur d'envoi : " + err.message);
+  }
+}
+
+function openFlashViewer() {
+  const box = document.getElementById('flashViewerMedia');
+  box.innerHTML = '';
+  if (myFlash.file) {
+    const url = URL.createObjectURL(myFlash.file);
+   box.innerHTML = myFlash.type === 'video'
+      ? '<video src="' + url + '" controls autoplay></video>'
+      : '<img src="' + url + '">';
+  }
+  if (myFlash.song) {
+    const audio = document.createElement('audio');
+    audio.src = URL.createObjectURL(myFlash.song);
+    audio.autoplay = true;
+    audio.controls = true;
+    box.appendChild(audio);
+  }
+  document.getElementById('flashViewerText').textContent = myFlash.text || '';
+  document.getElementById('flashViewerSong').textContent =
+    myFlash.song ? '🎵 ' + myFlash.song.name : '';
+  document.getElementById('flashViewer').hidden = false;
+}
+
+function closeFlashViewer() {
+  document.getElementById('flashViewer').hidden = true;
+  document.getElementById('flashViewerMedia').innerHTML = '';
+}
+
+document.getElementById('flashDownload').onclick = () => {
+  const file = myFlash.file || myFlash.song;
+  if (!file) return alert('Rien à télécharger');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+};
+window.pickFlash = pickFlash;
+window.closeFlashMenu = closeFlashMenu;
+window.closeFlashPreview = closeFlashPreview;
+window.publishFlash = publishFlash;
+window.closeFlashViewer = closeFlashViewer;

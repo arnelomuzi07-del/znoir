@@ -200,4 +200,40 @@
 </section>
 <script type="module" src="script.js"></script>
 </body>
+<input type="file" id="flashPhoto" accept="image/*" hidden>
+<input type="file" id="flashVideo" accept="video/*" hidden>
+<input type="file" id="flashSong" accept="audio/*" hidden>
+
+<div id="flashMenu" class="flash-overlay" hidden>
+  <div class="flash-sheet">
+    <h3>⚡ Créer un Z Flash</h3>
+    <button onclick="pickFlash('photo')">📷 Photo</button>
+    <button onclick="pickFlash('video')">🎥 Vidéo</button>
+    <button onclick="pickFlash('song')">🎵 Photo + chanson</button>
+    <button onclick="pickFlash('text')">✏️ Texte seulement</button>
+    <button class="flash-cancel" onclick="closeFlashMenu()">Annuler</button>
+  </div>
+</div>
+
+<div id="flashPreview" class="flash-overlay" hidden>
+  <div class="flash-sheet">
+    <h3>Aperçu</h3>
+    <div id="flashPreviewMedia"></div>
+    <p id="flashSongName"></p>
+    <input id="flashText" placeholder="Écrire un texte...">
+    <button onclick="publishFlash()">Publier</button>
+    <button class="flash-cancel" onclick="closeFlashPreview()">Annuler</button>
+  </div>
+</div>
+
+<div id="flashViewer" class="flash-viewer" hidden>
+  <div class="flash-top">
+    <span id="flashViewerName">Vous</span>
+    <button onclick="closeFlashViewer()">✕</button>
+  </div>
+  <div id="flashViewerMedia"></div>
+  <p id="flashViewerText"></p>
+  <p id="flashViewerSong"></p>
+  <button id="flashDownload">⬇️ TÉLÉCHARGER</button>
+</div>
 </html>
